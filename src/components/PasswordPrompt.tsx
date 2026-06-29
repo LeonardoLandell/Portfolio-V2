@@ -180,10 +180,7 @@ export default function PasswordPrompt({
               {/* Password hint footer for developer and reviewer accessibility */}
               <div className="pt-4 border-t border-white/5 w-full text-[10px] font-mono text-slate-500 flex flex-col gap-1 items-center justify-center">
                 <p>AUTENTICADOR SECURE_SHIELD_V2</p>
-                <p className="text-cyan-400/60">
-                  Dica: Senha padrão é{" "}
-                  <span className="text-cyan-400 font-bold">landell2026</span>
-                </p>
+                <p className="text-cyan-400/60"></p>
               </div>
             </div>
           </motion.div>
