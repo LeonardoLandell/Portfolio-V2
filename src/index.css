@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap");
+
+@theme {
+  --font-serif: "Instrument Serif", serif;
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-bg-paper: #f6f4ef;
+  --color-text-dark: #111111;
+  --color-brand-primary: #5b5bff;
+  --color-brand-secondary: #00d4ff;
+  --color-brand-accent: #ff6b4a;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-paper);
+    color: var(--color-text-dark);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-primary);
+    color: #ffffff;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f0ede6;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c4c0b5;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a39e92;
+  }
+}
+
+/* Custom transitions and utility animations */
+.text-stroke {
+  -webkit-text-stroke: 1px var(--color-text-dark);
+  color: transparent;
+}
+
+.text-stroke-hover:hover {
+  -webkit-text-stroke: 1px transparent;
+  color: var(--color-brand-primary);
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Hide ThreeJS canvas when not loaded */
+canvas {
+  display: block;
+}

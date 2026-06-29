@@ -1,0 +1,680 @@
+/* =========================================
+   PAGE
+========================================= */
+
+.projectsPage {
+  position: relative;
+
+  min-height: 100vh;
+
+  padding: 140px 0;
+
+  background: var(--background);
+
+  color: var(--foreground);
+
+  overflow: hidden;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+  position: relative;
+
+  max-width: 1200px;
+
+  margin: 0 auto 120px;
+
+  padding: 0 32px;
+
+  z-index: 2;
+}
+
+.badge {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  font-size: 0.78rem;
+
+  font-weight: 600;
+
+  letter-spacing: 0.22em;
+
+  text-transform: uppercase;
+
+  color: var(--accent-primary);
+}
+
+.hero h1 {
+  margin-top: 20px;
+
+  max-width: 900px;
+
+  font-size: clamp(3rem, 7vw, 5.5rem);
+
+  line-height: 1.05;
+
+  letter-spacing: -0.04em;
+
+  color: var(--foreground);
+}
+
+.hero p {
+  margin-top: 28px;
+
+  max-width: 720px;
+
+  font-size: 1.05rem;
+
+  line-height: 1.9;
+
+  color: var(--muted);
+}
+
+/* =========================================
+   PROJECT
+========================================= */
+
+.project {
+  position: relative;
+
+  max-width: 1200px;
+
+  margin: 0 auto 140px;
+
+  border-radius: 32px;
+
+  overflow: hidden;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+
+  backdrop-filter: blur(30px);
+
+  z-index: 2;
+}
+
+/* =========================================
+   BANNER
+========================================= */
+
+.banner {
+  position: relative;
+
+  height: 520px;
+
+  overflow: hidden;
+
+  border-radius: 32px;
+}
+
+.bannerImage {
+  object-fit: cover;
+
+  object-position: top center;
+}
+.project:hover .bannerImage {
+  transform: scale(1.03);
+}
+
+.bannerOverlay {
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(5, 7, 15, 0.92),
+    rgba(5, 7, 15, 0.4),
+    transparent
+  );
+
+  z-index: 1;
+}
+
+.bannerContent {
+  position: absolute;
+
+  left: 48px;
+
+  bottom: 48px;
+
+  z-index: 3;
+}
+
+.bannerContent span {
+  display: inline-block;
+
+  margin-bottom: 12px;
+
+  color: var(--project-primary);
+
+  font-size: 0.78rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+}
+.bannerContent h2 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+
+  margin-bottom: 14px;
+}
+
+.bannerContent p {
+  max-width: 620px;
+
+  color: rgba(255, 255, 255, 0.82);
+
+  line-height: 1.8;
+}
+
+/* =========================================
+   BODY
+========================================= */
+
+.projectBody {
+  padding: 60px;
+}
+
+.section + .section {
+  margin-top: 48px;
+}
+
+.section h3 {
+  margin-bottom: 18px;
+
+  font-size: 1.15rem;
+
+  font-weight: 600;
+
+  color: var(--foreground);
+}
+
+.section p {
+  line-height: 1.9;
+
+  color: var(--muted);
+}
+
+/* =========================================
+   STACKS
+========================================= */
+
+.tags {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.tags span {
+  padding: 10px 18px;
+
+  border-radius: 999px;
+
+  background: var(--project-soft);
+
+  border: 1px solid var(--project-border);
+
+  color: var(--foreground);
+
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   DOCUMENTATION
+========================================= */
+
+.documentationGrid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+  gap: 20px;
+}
+
+.documentationCard {
+  position: relative;
+
+  padding: 24px;
+
+  border-radius: 24px;
+
+  background: var(--surface-secondary);
+
+  border: 1px solid var(--border);
+
+  overflow: hidden;
+}
+.documentationCard::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 2px;
+
+  background: var(--project-primary);
+}
+
+.documentationCard h4 {
+  margin-bottom: 12px;
+
+  font-size: 1rem;
+
+  font-weight: 600;
+}
+
+.documentationCard p {
+  color: var(--muted);
+
+  line-height: 1.8;
+}
+
+/* =========================================
+   PROJECT THEMES
+========================================= */
+
+.forecast {
+  --project-primary: #3b82f6;
+
+  --project-soft: rgba(59, 130, 246, 0.08);
+
+  --project-border: rgba(59, 130, 246, 0.18);
+
+  box-shadow: 0 0 40px var(--project-soft);
+}
+.crm {
+  --project-primary: #10b981;
+
+  --project-soft: rgba(16, 185, 129, 0.08);
+
+  --project-border: rgba(16, 185, 129, 0.18);
+
+  box-shadow: 0 0 40px var(--project-soft);
+}
+.workspace {
+  --project-primary: #a855f7;
+
+  --project-soft: rgba(168, 85, 247, 0.08);
+
+  --project-border: rgba(168, 85, 247, 0.18);
+
+  box-shadow: 0 0 40px var(--project-soft);
+}
+/* =========================================
+   BACKGROUND GLOW
+========================================= */
+
+.projectsPage::before {
+  content: "";
+
+  position: fixed;
+
+  width: 900px;
+
+  height: 900px;
+
+  top: -300px;
+
+  right: -300px;
+
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.08),
+    transparent 70%
+  );
+
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+.projectsPage::after {
+  content: "";
+
+  position: fixed;
+
+  width: 800px;
+
+  height: 800px;
+
+  bottom: -300px;
+
+  left: -300px;
+
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, 0.06),
+    transparent 70%
+  );
+
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .projectsPage {
+    padding: 180px 0 80px;
+  }
+
+  .hero {
+    margin-bottom: 80px;
+  }
+
+  .projectBody {
+    padding: 40px;
+  }
+
+  .banner {
+    height: 380px;
+  }
+
+  .bannerContent {
+    left: 32px;
+    bottom: 32px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .projectsPage {
+    padding: 180px 0 60px;
+  }
+
+  .hero {
+    padding: 0 20px;
+
+    margin-bottom: 48px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 10vw, 3.4rem);
+
+    line-height: 0.95;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+
+    line-height: 1.7;
+  }
+
+  .project {
+    width: 92%;
+
+    max-width: 92%;
+
+    margin: 0 auto 48px;
+
+    border-radius: 28px;
+
+    overflow: hidden;
+  }
+
+  .banner {
+    height: 180px;
+
+    border-radius: 28px 28px 0 0;
+  }
+
+  .bannerImage {
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center top;
+  }
+
+  .bannerOverlay {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 7, 15, 0.08),
+      rgba(5, 7, 15, 0.9)
+    );
+  }
+
+  .bannerContent {
+    left: 20px;
+
+    right: 20px;
+
+    bottom: 20px;
+  }
+
+  .bannerContent span {
+    font-size: 0.72rem;
+  }
+
+  .bannerContent h2 {
+    font-size: 1.8rem;
+
+    margin-bottom: 0;
+  }
+
+  /* A descrição já existe no body */
+  .bannerContent p {
+    display: none;
+  }
+
+  .projectBody {
+    padding: 24px;
+  }
+
+  .section + .section {
+    margin-top: 28px;
+  }
+
+  .section h3 {
+    margin-bottom: 14px;
+  }
+
+  .tags {
+    gap: 8px;
+  }
+
+  .tags span {
+    padding: 8px 12px;
+
+    font-size: 0.78rem;
+  }
+
+  .documentationGrid {
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+  }
+
+  .documentationCard {
+    padding: 18px;
+
+    border-radius: 18px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .projectsPage {
+    padding-top: 170px;
+  }
+
+  .hero {
+    padding: 0 16px;
+  }
+
+  .project {
+    width: 94%;
+
+    max-width: 94%;
+  }
+
+  .banner {
+    height: 170px;
+  }
+
+  .bannerContent {
+    left: 16px;
+
+    right: 16px;
+
+    bottom: 16px;
+  }
+
+  .bannerContent h2 {
+    font-size: 1.6rem;
+  }
+
+  .projectBody {
+    padding: 20px;
+  }
+
+  .section p {
+    font-size: 0.92rem;
+
+    line-height: 1.75;
+  }
+}
+/* =========================================
+   SAFETY FIX
+========================================= */
+
+@media (max-width: 768px) {
+  .project,
+  .banner,
+  .projectBody,
+  .documentationGrid {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 1100px) {
+  .projectsPage {
+    overflow-x: hidden;
+  }
+
+  .hero,
+  .project {
+    max-width: calc(100% - 48px);
+  }
+
+  .hero h1,
+  .bannerContent h2 {
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .projectsPage {
+    padding: 210px 0 56px;
+  }
+
+  .hero,
+  .project {
+    max-width: calc(100% - 32px);
+  }
+
+  .hero {
+    padding: 0;
+  }
+
+  .badge,
+  .bannerContent span {
+    letter-spacing: 0.12em;
+
+    line-height: 1.35;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 11vw, 3.2rem);
+
+    line-height: 1;
+  }
+
+  .project {
+    width: calc(100% - 32px);
+
+    max-width: calc(100% - 32px);
+  }
+
+  .bannerContent h2 {
+    font-size: clamp(1.55rem, 8vw, 2.15rem);
+
+    line-height: 1;
+  }
+
+  .projectBody {
+    padding: 24px;
+  }
+
+  .section p,
+  .documentationCard p {
+    line-height: 1.75;
+  }
+}
+
+@media (max-width: 420px) {
+  .projectsPage {
+    padding-top: 224px;
+  }
+
+  .hero,
+  .project {
+    max-width: calc(100% - 24px);
+  }
+
+  .project {
+    width: calc(100% - 24px);
+
+    border-radius: 22px;
+  }
+
+  .banner {
+    height: 170px;
+
+    border-radius: 22px 22px 0 0;
+  }
+
+  .bannerContent {
+    left: 16px;
+
+    right: 16px;
+
+    bottom: 16px;
+  }
+
+  .projectBody {
+    padding: 20px;
+  }
+
+  .documentationGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
