@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import type { Article, ArticleStatus } from "../types";
-import { db } from "../services/db";
+import { ArticleService } from "../services/ArticleService";
+import { queryKeys } from "../hooks/useDatabase";
 import { Plus, Trash2, Edit, Save, X } from "lucide-react";
 
 interface ArticleManagerProps {
@@ -14,6 +16,8 @@ export default function ArticleManager({
 }: ArticleManagerProps) {
   const [editingArticle, setEditingArticle] = useState<Article | null>(null);
   const [isCreating, setIsCreating] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
 
   // Form states
   const [title, setTitle] = useState("");
@@ -45,7 +49,7 @@ export default function ArticleManager({
     setStatus("published");
   };
 
-  const handleSave = (e: FormEvent) => {
+  const handleSave = async (e: FormEvent) => {
     e.preventDefault();
 
     const payload = {
@@ -57,23 +61,35 @@ export default function ArticleManager({
       status,
     };
 
-    if (editingArticle) {
-      db.updateArticle(editingArticle.id, payload);
-    } else {
-      db.addArticle(payload);
-    }
+    setSaveError(null);
 
-    setEditingArticle(null);
-    setIsCreating(false);
-    onRefresh();
+    try {
+      if (editingArticle) {
+        await ArticleService.update(editingArticle.id, payload);
+      } else {
+        await ArticleService.create(payload);
+      }
+
+      setEditingArticle(null);
+      setIsCreating(false);
+      queryClient.invalidateQueries({ queryKey: queryKeys.articles });
+      onRefresh();
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "Não foi possível salvar o artigo.");
+    }
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     if (
       confirm("Deseja realmente deletar este artigo permanente do sistema?")
     ) {
-      db.deleteArticle(id);
-      onRefresh();
+      try {
+        await ArticleService.delete(id);
+        queryClient.invalidateQueries({ queryKey: queryKeys.articles });
+        onRefresh();
+      } catch (error) {
+        setSaveError(error instanceof Error ? error.message : "Não foi possível excluir o artigo.");
+      }
     }
   };
 
@@ -98,6 +114,12 @@ export default function ArticleManager({
           </button>
         )}
       </div>
+
+      {saveError && (
+        <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs font-mono text-red-300">
+          {saveError}
+        </div>
+      )}
 
       {/* Form Panel */}
       {(editingArticle || isCreating) && (
@@ -233,6 +255,11 @@ export default function ArticleManager({
 
       {/* Listing Grid */}
       <div className="space-y-4">
+        {articles.length === 0 && (
+          <div className="p-5 bg-slate-900/40 border border-white/5 rounded-2xl text-xs font-mono text-slate-500">
+            Nenhum artigo cadastrado.
+          </div>
+        )}
         {articles.map((a) => (
           <div
             key={a.id}

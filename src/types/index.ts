@@ -2,6 +2,7 @@ export type ProjectStatus = "active" | "archived" | "draft";
 export type ExperimentType = "shader" | "threejs" | "motion" | "canvas";
 export type TechnologyCategory = "frontend" | "backend" | "product" | "design" | "tools";
 export type ArticleStatus = "published" | "draft";
+export type UploadBucket = "portfolio-covers" | "portfolio-gallery" | "portfolio-videos" | "portfolio-files";
 
 export interface Project {
   id: string;
@@ -23,6 +24,62 @@ export interface Project {
   isCaseStudy: boolean;
   context: string;
   results: string[];
+  featured?: boolean;
+  sortOrder?: number;
+  publishedAt?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export type ProjectInput = Omit<Project, "id" | "createdAt" | "updatedAt">;
+export type ProjectUpdate = Partial<ProjectInput>;
+
+export interface Technology {
+  id: string;
+  name: string;
+  category: TechnologyCategory;
+  level: number;
+  iconName: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export type TechnologyInput = Omit<Technology, "id" | "createdAt" | "updatedAt">;
+export type TechnologyUpdate = Partial<TechnologyInput>;
+
+export interface Tag {
+  id: string;
+  name: string;
+  slug: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export type TagInput = Omit<Tag, "id" | "createdAt" | "updatedAt">;
+export type TagUpdate = Partial<TagInput>;
+
+export interface GalleryImage {
+  id: string;
+  projectId: string;
+  url: string;
+  alt?: string;
+  sortOrder: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export type GalleryImageInput = Omit<GalleryImage, "id" | "createdAt" | "updatedAt">;
+export type GalleryImageUpdate = Partial<GalleryImageInput>;
+
+export interface Upload {
+  id: string;
+  bucket: UploadBucket;
+  path: string;
+  publicUrl: string;
+  filename: string;
+  contentType: string;
+  size: number;
+  createdAt?: string;
 }
 
 export interface Experiment {
@@ -33,15 +90,12 @@ export interface Experiment {
   type: ExperimentType;
   thumbnail: string;
   code?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
-export interface Technology {
-  id: string;
-  name: string;
-  category: TechnologyCategory;
-  level: number; // 1 to 5
-  iconName: string;
-}
+export type ExperimentInput = Omit<Experiment, "id" | "createdAt" | "updatedAt">;
+export type ExperimentUpdate = Partial<ExperimentInput>;
 
 export interface Article {
   id: string;
@@ -51,7 +105,12 @@ export interface Article {
   publishedAt: string;
   readTime: string;
   status: ArticleStatus;
+  createdAt?: string;
+  updatedAt?: string;
 }
+
+export type ArticleInput = Omit<Article, "id" | "createdAt" | "updatedAt">;
+export type ArticleUpdate = Partial<ArticleInput>;
 
 export interface SystemStats {
   projectsCount: number;
@@ -59,4 +118,14 @@ export interface SystemStats {
   experimentsCount: number;
   techsCount: number;
   articlesCount: number;
+}
+
+export interface ListQuery {
+  search?: string;
+  status?: string;
+  limit?: number;
+}
+
+export interface ServiceResult<T> {
+  data: T;
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { db } from "../services/db";
+import { useQueryClient } from "@tanstack/react-query";
+import { createClient } from "../lib/supabase/client";
 import { useArticles, useExperiments, useProjects, useStats, useTechnologies } from "../hooks/useDatabase";
 import type { ComponentType } from "react";
 import Dashboard from "./Dashboard";
@@ -32,11 +33,17 @@ interface LandellOSProps {
 export default function LandellOS({ onExit }: LandellOSProps) {
   const [activeTab, setActiveTab] = useState<AdminTab>("dashboard");
 
-  const projects = useProjects();
-  const experiments = useExperiments();
-  const technologies = useTechnologies();
-  const articles = useArticles();
+  const projectsQuery = useProjects();
+  const experimentsQuery = useExperiments();
+  const technologiesQuery = useTechnologies();
+  const articlesQuery = useArticles();
   const stats = useStats();
+  const queryClient = useQueryClient();
+
+  const projects = projectsQuery.data ?? [];
+  const experiments = experimentsQuery.data ?? [];
+  const technologies = technologiesQuery.data ?? [];
+  const articles = articlesQuery.data ?? [];
   const [currentTime, setCurrentTime] = useState("");
 
 
@@ -51,7 +58,14 @@ export default function LandellOS({ onExit }: LandellOSProps) {
   }, []);
 
   const handleResetDB = () => {
-    db.resetAll();
+    queryClient.invalidateQueries();
+  };
+
+  const handleLogout = async () => {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    queryClient.clear();
+    onExit();
   };
 
   const navItems: NavItem[] = [
@@ -90,9 +104,9 @@ export default function LandellOS({ onExit }: LandellOSProps) {
           <button
             onClick={handleResetDB}
             className="text-slate-400 hover:text-red-400 transition-colors flex items-center gap-1 cursor-pointer"
-            title="Restaurar dados iniciais"
+            title="Revalidar dados"
           >
-            <Database size={10} /> Reset DB
+            <Database size={10} /> Sync DB
           </button>
         </div>
       </header>
@@ -146,7 +160,7 @@ export default function LandellOS({ onExit }: LandellOSProps) {
           {/* Action logout trigger */}
           <div className="pt-4 border-t border-white/5 font-mono text-xs space-y-2">
             <button
-              onClick={onExit}
+              onClick={handleLogout}
               className="w-full flex items-center justify-center gap-2 py-3 bg-slate-900 hover:bg-slate-850 border border-white/5 hover:border-white/10 text-slate-300 hover:text-white rounded-xl transition-all cursor-pointer font-bold"
             >
               <LogOut size={13} />
