@@ -18,7 +18,7 @@ export class GalleryRepository {
   }
 
   async search(term: string): Promise<GalleryImage[]> {
-    let request = this.supabase.from("gallery_images").select("*").ilike("alt", `%${term}%`).order("sort_order", { ascending: true });
+    const request = this.supabase.from("gallery_images").select("*").ilike("alt", `%${term}%`).order("sort_order", { ascending: true });
     const { data, error } = await request;
     throwIfError(error, "Não foi possível pesquisar imagens.");
     return (data ?? []).map(toGalleryImage);

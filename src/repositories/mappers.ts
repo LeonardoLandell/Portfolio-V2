@@ -22,12 +22,24 @@ import type {
 import type { Database } from "../types/database";
 
 type ProjectRow = Database["public"]["Tables"]["projects"]["Row"];
+type ProjectInsert = Database["public"]["Tables"]["projects"]["Insert"];
+type ProjectUpdateRow = Database["public"]["Tables"]["projects"]["Update"];
 type TechnologyRow = Database["public"]["Tables"]["technologies"]["Row"];
+type TechnologyInsert = Database["public"]["Tables"]["technologies"]["Insert"];
+type TechnologyUpdateRow = Database["public"]["Tables"]["technologies"]["Update"];
 type TagRow = Database["public"]["Tables"]["tags"]["Row"];
+type TagInsert = Database["public"]["Tables"]["tags"]["Insert"];
+type TagUpdateRow = Database["public"]["Tables"]["tags"]["Update"];
 type GalleryRow = Database["public"]["Tables"]["gallery_images"]["Row"];
+type GalleryInsert = Database["public"]["Tables"]["gallery_images"]["Insert"];
+type GalleryUpdateRow = Database["public"]["Tables"]["gallery_images"]["Update"];
 type UploadRow = Database["public"]["Tables"]["uploads"]["Row"];
 type ExperimentRow = Database["public"]["Tables"]["experiments"]["Row"];
+type ExperimentInsert = Database["public"]["Tables"]["experiments"]["Insert"];
+type ExperimentUpdateRow = Database["public"]["Tables"]["experiments"]["Update"];
 type ArticleRow = Database["public"]["Tables"]["articles"]["Row"];
+type ArticleInsert = Database["public"]["Tables"]["articles"]["Insert"];
+type ArticleUpdateRow = Database["public"]["Tables"]["articles"]["Update"];
 
 export function toProject(row: ProjectRow): Project {
   return {
@@ -58,7 +70,7 @@ export function toProject(row: ProjectRow): Project {
   };
 }
 
-export function fromProject(input: ProjectInput) {
+export function fromProject(input: ProjectInput): ProjectInsert {
   return {
     title: input.title,
     slug: input.slug,
@@ -83,8 +95,8 @@ export function fromProject(input: ProjectInput) {
 }
 
 
-export function fromProjectUpdate(input: ProjectUpdate) {
-  const payload: Record<string, string | string[] | boolean | number | null> = {};
+export function fromProjectUpdate(input: ProjectUpdate): ProjectUpdateRow {
+  const payload: ProjectUpdateRow = {};
   if (input.title !== undefined) payload.title = input.title;
   if (input.slug !== undefined) payload.slug = input.slug;
   if (input.description !== undefined) payload.description = input.description;
@@ -107,8 +119,8 @@ export function fromProjectUpdate(input: ProjectUpdate) {
   return payload;
 }
 
-export function fromTechnologyUpdate(input: TechnologyUpdate) {
-  const payload: Record<string, string | number> = {};
+export function fromTechnologyUpdate(input: TechnologyUpdate): TechnologyUpdateRow {
+  const payload: TechnologyUpdateRow = {};
   if (input.name !== undefined) payload.name = input.name;
   if (input.category !== undefined) payload.category = input.category;
   if (input.level !== undefined) payload.level = input.level;
@@ -128,7 +140,7 @@ export function toTechnology(row: TechnologyRow): Technology {
   };
 }
 
-export function fromTechnology(input: TechnologyInput) {
+export function fromTechnology(input: TechnologyInput): TechnologyInsert {
   return {
     name: input.name,
     category: input.category,
@@ -137,8 +149,8 @@ export function fromTechnology(input: TechnologyInput) {
   };
 }
 
-export function fromTagUpdate(input: TagUpdate) {
-  const payload: Record<string, string> = {};
+export function fromTagUpdate(input: TagUpdate): TagUpdateRow {
+  const payload: TagUpdateRow = {};
   if (input.name !== undefined) payload.name = input.name;
   if (input.slug !== undefined) payload.slug = input.slug;
   return payload;
@@ -154,12 +166,12 @@ export function toTag(row: TagRow): Tag {
   };
 }
 
-export function fromTag(input: TagInput) {
+export function fromTag(input: TagInput): TagInsert {
   return { name: input.name, slug: input.slug };
 }
 
-export function fromGalleryImageUpdate(input: GalleryImageUpdate) {
-  const payload: Record<string, string | number | null> = {};
+export function fromGalleryImageUpdate(input: GalleryImageUpdate): GalleryUpdateRow {
+  const payload: GalleryUpdateRow = {};
   if (input.projectId !== undefined) payload.project_id = input.projectId;
   if (input.url !== undefined) payload.url = input.url;
   if (input.alt !== undefined) payload.alt = input.alt ?? null;
@@ -179,7 +191,7 @@ export function toGalleryImage(row: GalleryRow): GalleryImage {
   };
 }
 
-export function fromGalleryImage(input: GalleryImageInput) {
+export function fromGalleryImage(input: GalleryImageInput): GalleryInsert {
   return {
     project_id: input.projectId,
     url: input.url,
@@ -215,7 +227,7 @@ export function toExperiment(row: ExperimentRow): Experiment {
   };
 }
 
-export function fromExperiment(input: ExperimentInput) {
+export function fromExperiment(input: ExperimentInput): ExperimentInsert {
   return {
     title: input.title,
     description: input.description,
@@ -226,8 +238,8 @@ export function fromExperiment(input: ExperimentInput) {
   };
 }
 
-export function fromExperimentUpdate(input: ExperimentUpdate) {
-  const payload: Record<string, string | string[] | null> = {};
+export function fromExperimentUpdate(input: ExperimentUpdate): ExperimentUpdateRow {
+  const payload: ExperimentUpdateRow = {};
   if (input.title !== undefined) payload.title = input.title;
   if (input.description !== undefined) payload.description = input.description;
   if (input.tech !== undefined) payload.tech = input.tech;
@@ -251,8 +263,8 @@ export function toArticle(row: ArticleRow): Article {
   };
 }
 
-export function fromArticleUpdate(input: ArticleUpdate) {
-  const payload: Record<string, string> = {};
+export function fromArticleUpdate(input: ArticleUpdate): ArticleUpdateRow {
+  const payload: ArticleUpdateRow = {};
   if (input.title !== undefined) payload.title = input.title;
   if (input.summary !== undefined) payload.summary = input.summary;
   if (input.content !== undefined) payload.content = input.content;
@@ -262,7 +274,7 @@ export function fromArticleUpdate(input: ArticleUpdate) {
   return payload;
 }
 
-export function fromArticle(input: ArticleInput) {
+export function fromArticle(input: ArticleInput): ArticleInsert {
   return {
     title: input.title,
     summary: input.summary,

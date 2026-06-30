@@ -1,14 +1,14 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { Database } from "../types/database";
-import type { Article, ArticleInput, ArticleUpdate, ListQuery } from "../types";
+import type { Article, ArticleInput, ArticleStatus, ArticleUpdate, ListQuery } from "../types";
 import { ensureData, throwIfError } from "./errors";
 import { fromArticle, fromArticleUpdate, toArticle } from "./mappers";
 
 export class ArticleRepository {
   constructor(private readonly supabase: SupabaseClient<Database>) {}
 
-  async list(query: ListQuery = {}): Promise<Article[]> {
+  async list(query: ListQuery<ArticleStatus> = {}): Promise<Article[]> {
     let request = this.supabase.from("articles").select("*").order("published_at", { ascending: false });
     if (query.search) request = request.ilike("title", `%${query.search}%`);
     if (query.status) request = request.eq("status", query.status);

@@ -1,8 +1,8 @@
-import type { ListQuery, Project, ProjectInput, ProjectUpdate } from "../types";
+import type { ListQuery, Project, ProjectInput, ProjectStatus, ProjectUpdate } from "../types";
 import { apiRequest, toQueryString } from "./http";
 
 export const ProjectService = {
-  list: (query: ListQuery = {}) => apiRequest<Project[]>(`/api/projects${toQueryString(query)}`),
+  list: (query: ListQuery<ProjectStatus> = {}) => apiRequest<Project[]>(`/api/projects${toQueryString(query)}`),
   search: (search: string) => apiRequest<Project[]>(`/api/projects${toQueryString({ search })}`),
   read: (id: string) => apiRequest<Project>(`/api/projects?id=${encodeURIComponent(id)}`),
   create: (input: ProjectInput) => apiRequest<Project>("/api/projects", { method: "POST", body: JSON.stringify(input) }),

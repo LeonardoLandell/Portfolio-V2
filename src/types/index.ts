@@ -120,9 +120,9 @@ export interface SystemStats {
   articlesCount: number;
 }
 
-export interface ListQuery {
+export interface ListQuery<TStatus extends string = string> {
   search?: string;
-  status?: string;
+  status?: TStatus;
   limit?: number;
 }
 

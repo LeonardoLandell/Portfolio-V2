@@ -32,7 +32,7 @@ export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T
   return (await response.json()) as T;
 }
 
-export function toQueryString(params: Record<string, string | number | undefined>): string {
+export function toQueryString(params: object): string {
   const search = new URLSearchParams();
   Object.entries(params).forEach(([key, value]) => {
     if (value !== undefined && value !== "") search.set(key, String(value));

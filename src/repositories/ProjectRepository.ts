@@ -1,14 +1,14 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { Database } from "../types/database";
-import type { ListQuery, Project, ProjectInput, ProjectUpdate } from "../types";
+import type { ListQuery, Project, ProjectInput, ProjectStatus, ProjectUpdate } from "../types";
 import { ensureData, throwIfError } from "./errors";
 import { fromProject, fromProjectUpdate, toProject } from "./mappers";
 
 export class ProjectRepository {
   constructor(private readonly supabase: SupabaseClient<Database>) {}
 
-  async list(query: ListQuery = {}): Promise<Project[]> {
+  async list(query: ListQuery<ProjectStatus> = {}): Promise<Project[]> {
     let request = this.supabase
       .from("projects")
       .select("*")

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "../../../lib/supabase/server";
 import { ProjectRepository } from "../../../repositories/ProjectRepository";
 import type { ProjectInput, ProjectUpdate } from "../../../types";
-import { getId, getListQuery, handleRouteError, missingId } from "../routeUtils";
+import { getId, getProjectListQuery, handleRouteError, missingId } from "../routeUtils";
 
 async function repository() {
   return new ProjectRepository(await createClient());
@@ -14,7 +14,7 @@ export async function GET(request: Request) {
     const repo = await repository();
     const id = getId(request);
     if (id) return NextResponse.json(await repo.read(id));
-    return NextResponse.json(await repo.list(getListQuery(request)));
+    return NextResponse.json(await repo.list(getProjectListQuery(request)));
   } catch (error) {
     return handleRouteError(error);
   }

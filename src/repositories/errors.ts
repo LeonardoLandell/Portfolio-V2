@@ -6,8 +6,8 @@ export class RepositoryError extends Error {
   }
 }
 
-export function ensureData<T>(data: T | null, message: string): T {
-  if (data === null) throw new RepositoryError(message);
+export function ensureData<T>(data: T | null | undefined, message: string): NonNullable<T> {
+  if (data === null || data === undefined) throw new RepositoryError(message);
   return data;
 }
 
