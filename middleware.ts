@@ -1,11 +1,14 @@
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
-import { updateSession } from "./src/lib/supabase/middleware";
+import { shouldUpdateSession, updateSession } from "./src/lib/supabase/middleware";
 
 export async function middleware(request: NextRequest) {
+  if (!shouldUpdateSession(request)) return NextResponse.next();
   return updateSession(request);
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  matcher: [
+    "/((?!api|_next|favicon.ico|robots.txt|sitemap.xml|manifest.json|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|css|js|map|txt|xml|json|woff|woff2|ttf|eot|otf|pdf|zip|mp4|webm|mp3|wav)$).*)",
+  ],
 };
