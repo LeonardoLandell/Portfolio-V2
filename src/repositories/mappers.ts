@@ -1,3 +1,4 @@
+import { normalizeIconName } from "../components/LucidIcon";
 import type {
   Article,
   ArticleInput,
@@ -134,7 +135,7 @@ export function toTechnology(row: TechnologyRow): Technology {
     name: row.name,
     category: row.category,
     level: row.level,
-    iconName: row.icon_name,
+    iconName: normalizeIconName(row.icon_name),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };

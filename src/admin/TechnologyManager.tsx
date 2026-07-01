@@ -4,7 +4,7 @@ import type { Technology, TechnologyCategory } from "../types";
 import { TechnologyService } from "../services/TechnologyService";
 import { queryKeys } from "../hooks/useDatabase";
 import { Plus, Trash2, Edit, Save, X } from "lucide-react";
-import LucideIcon from "../components/LucidIcon";
+import LucideIcon, { availableIcons, normalizeIconName, type IconName } from "../components/LucidIcon";
 
 interface TechnologyManagerProps {
   technologies: Technology[];
@@ -26,7 +26,7 @@ export default function TechnologyManager({
     "frontend" | "backend" | "product" | "design" | "tools"
   >("frontend");
   const [level, setLevel] = useState(5);
-  const [iconName, setIconName] = useState("Atom");
+  const [iconName, setIconName] = useState<IconName>("Atom");
 
   const handleEdit = (t: Technology) => {
     setEditingTech(t);
@@ -34,7 +34,7 @@ export default function TechnologyManager({
     setName(t.name);
     setCategory(t.category);
     setLevel(t.level);
-    setIconName(t.iconName);
+    setIconName(normalizeIconName(t.iconName));
   };
 
   const handleStartCreate = () => {
@@ -157,14 +157,18 @@ export default function TechnologyManager({
                 <label className="block text-xs font-mono text-slate-400">
                   Nome do Ícone Lucide
                 </label>
-                <input
-                  type="text"
+                <select
                   required
-                  placeholder="Ex: Cpu, Atom, Zap"
                   value={iconName}
-                  onChange={(e) => setIconName(e.target.value)}
+                  onChange={(e) => setIconName(normalizeIconName(e.target.value))}
                   className="w-full px-3 py-2 bg-slate-900 border border-white/5 rounded-lg text-xs text-white focus:outline-none"
-                />
+                >
+                  {availableIcons.map((icon) => (
+                    <option key={icon} value={icon}>
+                      {icon}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
 

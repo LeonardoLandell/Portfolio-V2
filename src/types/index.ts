@@ -1,3 +1,5 @@
+import type { IconName } from "../components/LucidIcon";
+
 export type ProjectStatus = "active" | "archived" | "draft";
 export type ExperimentType = "shader" | "threejs" | "motion" | "canvas";
 export type TechnologyCategory = "frontend" | "backend" | "product" | "design" | "tools";
@@ -39,7 +41,7 @@ export interface Technology {
   name: string;
   category: TechnologyCategory;
   level: number;
-  iconName: string;
+  iconName: IconName;
   createdAt?: string;
   updatedAt?: string;
 }

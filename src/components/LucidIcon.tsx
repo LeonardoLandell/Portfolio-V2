@@ -1,28 +1,66 @@
 import {
+  // Linguagens
+  Braces,
+  Code,
+  FileCode2,
+  Binary,
   Atom,
-  ShieldCheck,
-  Boxes,
-  Sparkles,
-  Palette,
+
+  // Frontend
+  Component,
+  Layout,
+  PanelsTopLeft,
+  AppWindow,
+
+  // Backend
   Server,
-  Cpu,
+  Network,
+  Workflow,
+
+  // Banco
   Database,
-  Zap,
-  Activity,
-  Briefcase,
-  PenTool,
-  GitBranch,
-  Wrench,
+  HardDrive,
+
+  // Mobile / Desktop
+  Smartphone,
+  TabletSmartphone,
+  Monitor,
+  Laptop,
+
+  // Arquitetura
+  Blocks,
+  Boxes,
   Layers,
+  GitBranch,
+
+  // UI / Design
+  Palette,
+  Sparkles,
+  PenTool,
+
+  // Performance
   Gauge,
-  HelpCircle,
-  FileText,
-  Mail,
-  User,
-  GitBranchIcon,
+  Activity,
+  Zap,
+
+  // Analytics
+  ChartColumn,
+  ChartBar,
+  PieChart,
+  LineChart,
+
+  // Ferramentas
+  Cpu,
+  Wrench,
+  ShieldCheck,
+  Settings,
+
+  // Navegação
   ChevronRight,
   ChevronLeft,
-  X,
+  Route,
+
+  // CRUD
   Plus,
   Trash2,
   Edit,
@@ -30,41 +68,89 @@ import {
   Check,
   Archive,
   RefreshCw,
+
+  // Gerais
   Eye,
-  Settings,
   List,
   FolderKanban,
-  FileCode2,
-  LineChart,
+  FileText,
+  Mail,
+  User,
+  Briefcase,
   LogOut,
   Sliders,
   ExternalLink,
+  X,
+  Cloud,
+  HelpCircle,
 } from "lucide-react";
 
-const iconMap = {
+export const iconMap = {
+  // Linguagens
+  Braces,
+  Code,
+  FileCode2,
+  Binary,
   Atom,
-  ShieldCheck,
-  Boxes,
-  Sparkles,
-  Palette,
+
+  // Frontend
+  Component,
+  Layout,
+  PanelsTopLeft,
+  AppWindow,
+
+  // Backend
   Server,
-  Cpu,
+  Network,
+  Workflow,
+
+  // Banco
   Database,
-  Zap,
-  Activity,
-  Briefcase,
-  PenTool,
-  GitBranch,
-  Wrench,
+  HardDrive,
+
+  // Mobile / Desktop
+  Smartphone,
+  TabletSmartphone,
+  Monitor,
+  Laptop,
+
+  // Cloud
+  Cloud,
+
+  // Arquitetura
+  Blocks,
+  Boxes,
   Layers,
+  GitBranch,
+
+  // UI / Design
+  Palette,
+  Sparkles,
+  PenTool,
+
+  // Performance
   Gauge,
-  FileText,
-  Mail,
-  User,
-  GitBranchIcon,
+  Activity,
+  Zap,
+
+  // Analytics
+  ChartColumn,
+  ChartBar,
+  PieChart,
+  LineChart,
+
+  // Ferramentas
+  Cpu,
+  Wrench,
+  ShieldCheck,
+  Settings,
+
+  // Navegação
   ChevronRight,
   ChevronLeft,
-  X,
+  Route,
+
+  // CRUD
   Plus,
   Trash2,
   Edit,
@@ -72,21 +158,36 @@ const iconMap = {
   Check,
   Archive,
   RefreshCw,
+
+  // Gerais
   Eye,
-  Settings,
   List,
   FolderKanban,
-  FileCode2,
-  LineChart,
+  FileText,
+  Mail,
+  User,
+  Briefcase,
   LogOut,
   Sliders,
   ExternalLink,
-};
+  X,
+  HelpCircle,
+} as const;
 
 export type IconName = keyof typeof iconMap;
 
+export const availableIcons = Object.keys(iconMap) as IconName[];
+
+export function isIconName(name: string): name is IconName {
+  return name in iconMap;
+}
+
+export function normalizeIconName(name: string | null | undefined): IconName {
+  return name && isIconName(name) ? name : "HelpCircle";
+}
+
 interface LucideIconProps {
-  name: string;
+  name: IconName;
   className?: string;
   size?: number;
 }
@@ -96,9 +197,14 @@ export default function LucideIcon({
   className = "",
   size = 20,
 }: LucideIconProps) {
-  const IconComponent = iconMap[name as IconName] ?? HelpCircle;
+  const IconComponent = iconMap[name] ?? HelpCircle;
 
   return (
-    <IconComponent className={className} size={size} id={`icon-${name}`} />
+    <IconComponent
+      className={className}
+      size={size}
+      aria-hidden="true"
+      focusable={false}
+    />
   );
 }
