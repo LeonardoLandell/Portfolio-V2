@@ -1,7 +1,7 @@
 "use client";
 
-import App from "@/App";
+import { Hero } from "@/features/hero";
 
 export default function HomePage() {
-  return <App />;
+  return <Hero />;
 }

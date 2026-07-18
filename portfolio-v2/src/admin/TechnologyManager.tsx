@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import type { Technology, TechnologyCategory } from "../types";
-import { db } from "../services/db";
+import { TechnologyService } from "../services/TechnologyService";
+import { queryKeys } from "../hooks/useDatabase";
 import { Plus, Trash2, Edit, Save, X } from "lucide-react";
-import LucideIcon from "../components/LucidIcon";
+import LucideIcon, { availableIcons, normalizeIconName, type IconName } from "../components/LucidIcon";
 
 interface TechnologyManagerProps {
   technologies: Technology[];
@@ -15,6 +17,8 @@ export default function TechnologyManager({
 }: TechnologyManagerProps) {
   const [editingTech, setEditingTech] = useState<Technology | null>(null);
   const [isCreating, setIsCreating] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
 
   // Form states
   const [name, setName] = useState("");
@@ -22,7 +26,7 @@ export default function TechnologyManager({
     "frontend" | "backend" | "product" | "design" | "tools"
   >("frontend");
   const [level, setLevel] = useState(5);
-  const [iconName, setIconName] = useState("Atom");
+  const [iconName, setIconName] = useState<IconName>("Atom");
 
   const handleEdit = (t: Technology) => {
     setEditingTech(t);
@@ -30,7 +34,7 @@ export default function TechnologyManager({
     setName(t.name);
     setCategory(t.category);
     setLevel(t.level);
-    setIconName(t.iconName);
+    setIconName(normalizeIconName(t.iconName));
   };
 
   const handleStartCreate = () => {
@@ -42,7 +46,7 @@ export default function TechnologyManager({
     setIconName("Atom");
   };
 
-  const handleSave = (e: FormEvent) => {
+  const handleSave = async (e: FormEvent) => {
     e.preventDefault();
 
     const payload = {
@@ -52,21 +56,33 @@ export default function TechnologyManager({
       iconName,
     };
 
-    if (editingTech) {
-      db.updateTechnology(editingTech.id, payload);
-    } else {
-      db.addTechnology(payload);
-    }
+    setSaveError(null);
 
-    setEditingTech(null);
-    setIsCreating(false);
-    onRefresh();
+    try {
+      if (editingTech) {
+        await TechnologyService.update(editingTech.id, payload);
+      } else {
+        await TechnologyService.create(payload);
+      }
+
+      setEditingTech(null);
+      setIsCreating(false);
+      queryClient.invalidateQueries({ queryKey: queryKeys.technologies });
+      onRefresh();
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "Não foi possível salvar a tecnologia.");
+    }
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     if (confirm("Deseja realmente deletar esta tecnologia do seu portfólio?")) {
-      db.deleteTechnology(id);
-      onRefresh();
+      try {
+        await TechnologyService.delete(id);
+        queryClient.invalidateQueries({ queryKey: queryKeys.technologies });
+        onRefresh();
+      } catch (error) {
+        setSaveError(error instanceof Error ? error.message : "Não foi possível excluir a tecnologia.");
+      }
     }
   };
 
@@ -91,6 +107,12 @@ export default function TechnologyManager({
           </button>
         )}
       </div>
+
+      {saveError && (
+        <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs font-mono text-red-300">
+          {saveError}
+        </div>
+      )}
 
       {/* Form Panel */}
       {(editingTech || isCreating) && (
@@ -135,14 +157,18 @@ export default function TechnologyManager({
                 <label className="block text-xs font-mono text-slate-400">
                   Nome do Ícone Lucide
                 </label>
-                <input
-                  type="text"
+                <select
                   required
-                  placeholder="Ex: Cpu, Atom, Zap"
                   value={iconName}
-                  onChange={(e) => setIconName(e.target.value)}
+                  onChange={(e) => setIconName(normalizeIconName(e.target.value))}
                   className="w-full px-3 py-2 bg-slate-900 border border-white/5 rounded-lg text-xs text-white focus:outline-none"
-                />
+                >
+                  {availableIcons.map((icon) => (
+                    <option key={icon} value={icon}>
+                      {icon}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
 
@@ -205,6 +231,11 @@ export default function TechnologyManager({
 
       {/* Listing */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {technologies.length === 0 && (
+          <div className="p-4 bg-slate-900/40 border border-white/5 rounded-2xl text-xs font-mono text-slate-500">
+            Nenhuma tecnologia cadastrada.
+          </div>
+        )}
         {technologies.map((t) => (
           <div
             key={t.id}

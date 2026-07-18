@@ -1,3 +1,13 @@
+import type { IconName } from "../components/LucidIcon";
+
+type PrincipleContent = {
+  title: string;
+  subtitle: string;
+  description: string;
+  gradient: string;
+  icon: IconName;
+};
+
 export const manifestoContent = {
   quote:
     "A tecnologia mais avançada deve parecer invisível para quem a usa, manifestando-se apenas como encantamento e pura utilidade.",
@@ -60,7 +70,7 @@ export const manifestoContent = {
       gradient: "from-amber-400 to-red-500",
       icon: "Layers",
     },
-  ],
+  ] satisfies PrincipleContent[],
 
   processes: [
     {

@@ -226,8 +226,7 @@ export default function Dashboard({ stats, onReset }: DashboardProps) {
             <p className="text-xs text-slate-400 leading-relaxed font-light">
               Toda alteração feita no painel Landell OS persiste imediatamente
               no banco de dados local da aplicação web. No entanto, se você
-              deseja restaurar o catálogo do portfólio aos dados iniciais do portfólio, clique no botão de reset
-              abaixo.
+              deseja revalidar os dados do Supabase e atualizar a interface, clique no botão abaixo.
             </p>
           </div>
 
@@ -247,7 +246,7 @@ export default function Dashboard({ stats, onReset }: DashboardProps) {
               onClick={() => {
                 if (
                   confirm(
-                    "Deseja realmente restaurar os dados originais? Suas modificações personalizadas serão apagadas.",
+                    "Deseja revalidar os dados do Supabase agora?",
                   )
                 ) {
                   onReset();
@@ -256,7 +255,7 @@ export default function Dashboard({ stats, onReset }: DashboardProps) {
               className="flex items-center justify-center gap-2 w-full py-3 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 font-bold rounded-xl text-xs transition-all cursor-pointer font-mono"
             >
               <RefreshCw size={14} className="animate-spin-slow" />
-              RESTAURAR DADOS DE FÁBRICA
+              REVALIDAR DADOS
             </button>
           </div>
         </div>

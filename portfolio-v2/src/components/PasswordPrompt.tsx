@@ -1,7 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Lock, Unlock, ShieldAlert, ArrowRight, X } from "lucide-react";
-import { storage, storageKeys } from "../services/storage";
+import { createClient } from "../lib/supabase/client";
 
 interface PasswordPromptProps {
   isOpen: boolean;
@@ -16,32 +16,57 @@ export default function PasswordPrompt({
 }: PasswordPromptProps) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(
+    "Acesso Negado: Código de segurança inválido.",
+  );
   const [isUnlocking, setIsUnlocking] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setIsUnlocking(true);
+    setError(false);
 
-    // Retrieve the configured password through the storage service or fall back to default
-    const savedPassword =
-      storage.getText(storageKeys.password) || "landell2026";
-
-    if (password === savedPassword) {
-      setError(false);
-      setIsUnlocking(true);
-
-      // Simulate high-tech authentication delay
-      setTimeout(() => {
-        onSuccess();
-        setPassword("");
-        setIsUnlocking(false);
-      }, 800);
-    } else {
+    const email = process.env.NEXT_PUBLIC_SUPABASE_ADMIN_EMAIL;
+    if (!email) {
+      const message = "NEXT_PUBLIC_SUPABASE_ADMIN_EMAIL não configurado.";
+      console.error(message);
+      setErrorMessage(message);
       setError(true);
-      // Vibrate if supported
+      setIsUnlocking(false);
+      return;
+    }
+
+    const supabase = createClient();
+    const { error: authError } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (authError) {
+      console.error(authError.message);
+      setErrorMessage(authError.message);
+      setIsUnlocking(false);
+      setError(true);
       if (typeof navigator !== "undefined" && "vibrate" in navigator) {
         navigator.vibrate(100);
       }
+      return;
     }
+
+    const { data } = await supabase.auth.getSession();
+    if (data.session) {
+      setError(false);
+      setPassword("");
+      setIsUnlocking(false);
+      onSuccess();
+      return;
+    }
+
+    const message = "Login concluído, mas a sessão Supabase não foi encontrada.";
+    console.error(message);
+    setErrorMessage(message);
+    setIsUnlocking(false);
+    setError(true);
   };
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -155,7 +180,7 @@ export default function PasswordPrompt({
                       exit={{ opacity: 0, y: -5 }}
                       className="text-[11px] font-mono text-red-400 text-center bg-red-500/5 py-1.5 rounded-lg border border-red-500/10"
                     >
-                      Acesso Negado: Código de segurança inválido.
+                      {errorMessage}
                     </motion.p>
                   )}
                 </AnimatePresence>
@@ -180,10 +205,7 @@ export default function PasswordPrompt({
               {/* Password hint footer for developer and reviewer accessibility */}
               <div className="pt-4 border-t border-white/5 w-full text-[10px] font-mono text-slate-500 flex flex-col gap-1 items-center justify-center">
                 <p>AUTENTICADOR SECURE_SHIELD_V2</p>
-                <p className="text-cyan-400/60">
-                  Dica: Senha padrão é{" "}
-                  <span className="text-cyan-400 font-bold">landell2026</span>
-                </p>
+                <p className="text-cyan-400/60"></p>
               </div>
             </div>
           </motion.div>

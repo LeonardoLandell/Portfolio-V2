@@ -1,7 +1,16 @@
 import { useState, type FormEvent } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Plus, Trash2, Edit, Save, X, Archive, Copy, Eye, EyeOff, Star } from "lucide-react";
+import { ProjectService } from "../services/ProjectService";
+import { UploadService } from "../services/UploadService";
+import { queryKeys } from "../hooks/useDatabase";
 import type { Project, ProjectStatus } from "../types";
-import { db } from "../services/db";
-import { Plus, Trash2, Edit, Save, X, Archive } from "lucide-react";
+
+const projectStatusLabels: Record<ProjectStatus, string> = {
+  active: "Ativo",
+  archived: "Arquivado",
+  draft: "Rascunho",
+};
 
 interface ProjectManagerProps {
   projects: Project[];
@@ -14,6 +23,9 @@ export default function ProjectManager({
 }: ProjectManagerProps) {
   const [editingProject, setEditingProject] = useState<Project | null>(null);
   const [isCreating, setIsCreating] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const queryClient = useQueryClient();
 
   // Form states
   const [title, setTitle] = useState("");
@@ -36,6 +48,7 @@ export default function ProjectManager({
   const [resultsStr, setResultsStr] = useState("");
 
   const handleEdit = (p: Project) => {
+    setSaveError(null);
     setEditingProject(p);
     setIsCreating(false);
 
@@ -58,6 +71,7 @@ export default function ProjectManager({
   };
 
   const handleStartCreate = () => {
+    setSaveError(null);
     setIsCreating(true);
     setEditingProject(null);
 
@@ -78,20 +92,34 @@ export default function ProjectManager({
     setContext("");
     setResultsStr("");
   };
-  const handleImageFile = (file: File) => {
-    if (!file.type.startsWith("image/")) return;
-
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      setThumbnail(reader.result as string);
-    };
-
-    reader.readAsDataURL(file);
+  const refreshProjects = () => {
+    queryClient.invalidateQueries({ queryKey: queryKeys.projects });
+    onRefresh();
   };
 
-  const handleSave = (e: FormEvent) => {
+  const handleImageFile = async (file: File) => {
+    if (!file.type.startsWith("image/")) return;
+
+    setIsUploading(true);
+    setSaveError(null);
+
+    try {
+      const upload = await UploadService.create(file, "portfolio-covers", "projects");
+      setThumbnail(upload.publicUrl);
+    } catch (error) {
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : "Não foi possível enviar a imagem.",
+      );
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const handleSave = async (e: FormEvent) => {
     e.preventDefault();
+    setSaveError(null);
 
     const formattedStack = stackStr
       .split(",")
@@ -131,31 +159,106 @@ export default function ProjectManager({
       results: formattedResults,
     };
 
-    if (editingProject) {
-      db.updateProject(editingProject.id, projectPayload);
-    } else {
-      db.addProject(projectPayload);
-    }
+    try {
+      if (editingProject) {
+        await ProjectService.update(editingProject.id, projectPayload);
+      } else {
+        await ProjectService.create(projectPayload);
+      }
 
-    setEditingProject(null);
-    setIsCreating(false);
-    onRefresh();
+      setEditingProject(null);
+      setIsCreating(false);
+      refreshProjects();
+    } catch (error) {
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : "Não foi possível salvar o projeto.",
+      );
+    }
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     if (
       confirm("Deseja realmente excluir este projeto do sistema Landell OS?")
     ) {
-      db.deleteProject(id);
-      onRefresh();
+      try {
+        await ProjectService.delete(id);
+        refreshProjects();
+      } catch (error) {
+        setSaveError(
+          error instanceof Error
+            ? error.message
+            : "Não foi possível excluir o projeto.",
+        );
+      }
     }
   };
 
-  const handleToggleArchive = (p: Project) => {
-    db.updateProject(p.id, {
-      status: p.status === "archived" ? "active" : "archived",
-    });
-    onRefresh();
+  const handleToggleArchive = async (p: Project) => {
+    setSaveError(null);
+
+    try {
+      await ProjectService.update(p.id, {
+        status: p.status === "archived" ? "active" : "archived",
+      });
+      refreshProjects();
+    } catch (error) {
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : "Não foi possível atualizar o status do projeto.",
+      );
+    }
+  };
+
+  const handleDuplicate = async (p: Project) => {
+    setSaveError(null);
+
+    try {
+      await ProjectService.duplicate(p);
+      refreshProjects();
+    } catch (error) {
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : "Não foi possível duplicar o projeto.",
+      );
+    }
+  };
+
+  const handleTogglePublish = async (p: Project) => {
+    setSaveError(null);
+
+    try {
+      if (p.status === "active") {
+        await ProjectService.unpublish(p.id);
+      } else {
+        await ProjectService.publish(p.id);
+      }
+      refreshProjects();
+    } catch (error) {
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : "Não foi possível atualizar a publicação.",
+      );
+    }
+  };
+
+  const handleToggleFeatured = async (p: Project) => {
+    setSaveError(null);
+
+    try {
+      await ProjectService.setFeatured(p.id, !p.featured);
+      refreshProjects();
+    } catch (error) {
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : "Não foi possível atualizar o destaque.",
+      );
+    }
   };
 
   return (
@@ -181,6 +284,12 @@ export default function ProjectManager({
         )}
       </div>
 
+      {saveError && (
+        <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs font-mono text-red-300">
+          {saveError}
+        </div>
+      )}
+
       {/* Editor Panel */}
       {(editingProject || isCreating) && (
         <form
@@ -196,6 +305,7 @@ export default function ProjectManager({
             <button
               type="button"
               onClick={() => {
+                setSaveError(null);
                 setEditingProject(null);
                 setIsCreating(false);
               }}
@@ -326,7 +436,7 @@ export default function ProjectManager({
                     />
                   ) : (
                     <p className="text-xs text-slate-400 font-mono mb-3">
-                      Arraste uma imagem aqui ou selecione do computador
+                      {isUploading ? "Enviando imagem..." : "Arraste uma imagem aqui ou selecione do computador"}
                     </p>
                   )}
 
@@ -448,6 +558,7 @@ export default function ProjectManager({
             <button
               type="button"
               onClick={() => {
+                setSaveError(null);
                 setEditingProject(null);
                 setIsCreating(false);
               }}
@@ -467,6 +578,11 @@ export default function ProjectManager({
 
       {/* Projects List Grid */}
       <div className="grid grid-cols-1 gap-4">
+        {projects.length === 0 && (
+          <div className="p-5 bg-slate-900/40 border border-white/5 rounded-2xl text-xs font-mono text-slate-500">
+            Nenhum projeto cadastrado.
+          </div>
+        )}
         {projects.map((p) => (
           <div
             key={p.id}
@@ -477,7 +593,7 @@ export default function ProjectManager({
                 role="img"
                 aria-label={p.title}
                 className="w-16 h-10 bg-cover bg-center rounded-md bg-slate-800 shrink-0 border border-white/5"
-                style={{ backgroundImage: `url("")` }}
+                style={{ backgroundImage: `url("${p.thumbnail}")` }}
               />
               <div>
                 <div className="flex items-center gap-2">
@@ -491,7 +607,7 @@ export default function ProjectManager({
                         : "bg-amber-500/10 text-amber-400 border-amber-500/20"
                     }`}
                   >
-                    {p.status === "active" ? "Ativo" : "Arquivado"}
+                    {projectStatusLabels[p.status]}
                   </span>
                   {p.isCaseStudy && (
                     <span className="text-[9px] font-mono bg-violet-500/10 text-violet-300 px-1.5 py-0.5 rounded border border-violet-500/20">
@@ -525,6 +641,31 @@ export default function ProjectManager({
                 title="Editar"
               >
                 <Edit size={14} />
+              </button>
+              <button
+                onClick={() => handleDuplicate(p)}
+                className="p-2 bg-slate-950 hover:bg-slate-850 rounded-xl text-slate-400 hover:text-white border border-white/5 cursor-pointer transition-all"
+                title="Duplicar"
+              >
+                <Copy size={14} />
+              </button>
+              <button
+                onClick={() => handleTogglePublish(p)}
+                className="p-2 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 rounded-xl border border-cyan-500/10 cursor-pointer transition-all"
+                title={p.status === "active" ? "Despublicar" : "Publicar"}
+              >
+                {p.status === "active" ? <EyeOff size={14} /> : <Eye size={14} />}
+              </button>
+              <button
+                onClick={() => handleToggleFeatured(p)}
+                className={`p-2 rounded-xl border border-white/5 cursor-pointer transition-all ${
+                  p.featured
+                    ? "bg-violet-500/10 text-violet-300 hover:bg-violet-500/20"
+                    : "bg-slate-950 text-slate-400 hover:text-white"
+                }`}
+                title="Featured"
+              >
+                <Star size={14} />
               </button>
               <button
                 onClick={() => handleToggleArchive(p)}

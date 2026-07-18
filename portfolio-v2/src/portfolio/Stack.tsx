@@ -5,7 +5,7 @@ import type { TechnologyCategory } from "../types";
 import LucideIcon from "../components/LucidIcon";
 
 export default function Stack() {
-  const techs = useTechnologies();
+  const { data: techs = [], isLoading, error, refetch } = useTechnologies();
   const [activeTab, setActiveTab] = useState<"all" | TechnologyCategory>("all");
 
   const categories: Array<{ id: "all" | TechnologyCategory; name: string }> = [
@@ -51,6 +51,23 @@ export default function Stack() {
           ))}
         </div>
       </div>
+
+      {isLoading && (
+        <p className="text-xs font-mono text-slate-500">Carregando habilidades...</p>
+      )}
+
+      {error && (
+        <button
+          onClick={() => refetch()}
+          className="text-xs font-mono text-red-300 hover:text-red-200"
+        >
+          Não foi possível carregar habilidades. Tentar novamente.
+        </button>
+      )}
+
+      {!isLoading && !error && filteredTechs.length === 0 && (
+        <p className="text-xs font-mono text-slate-500">Nenhuma tecnologia cadastrada.</p>
+      )}
 
       {/* Grid containing Stack */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">

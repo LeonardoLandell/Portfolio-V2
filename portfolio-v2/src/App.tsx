@@ -20,10 +20,10 @@ import LandellOS from "./admin/LandellOS";
 
 // Password authentication prompt
 import PasswordPrompt from "./components/PasswordPrompt";
+import { createClient } from "./lib/supabase/client";
 
 // Icons for navigation
 import { Sparkles, ArrowUp } from "lucide-react";
-import { initDB } from "./services/db";
 
 export default function App() {
   const [showPrelude, setShowPrelude] = useState(true);
@@ -33,7 +33,6 @@ export default function App() {
 
   // Monitor scrolling to show "back to top" indicator
   useEffect(() => {
-    initDB();
     const handleScroll = () => {
       if (window.scrollY > 800) {
         setShowBackToTop(true);
@@ -57,16 +56,44 @@ export default function App() {
     setShowPrelude(false);
   };
 
+  const openLandellOS = () => {
+    setIsPasswordPromptOpen(false);
+    setIsOSOpen(true);
+    window.scrollTo(0, 0);
+  };
+
+  useEffect(() => {
+    const supabase = createClient();
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) {
+        setShowPrelude(false);
+        setIsOSOpen(true);
+        window.scrollTo(0, 0);
+      }
+    });
+  }, []);
+
   // Launch Landell OS editor
-  const handleEnterOS = () => {
+  const handleEnterOS = async () => {
+    const supabase = createClient();
+    const { data } = await supabase.auth.getSession();
+
+    if (data.session) {
+      openLandellOS();
+      return;
+    }
+
     setIsPasswordPromptOpen(true);
   };
 
-  const handleAuthSuccess = () => {
-    setIsPasswordPromptOpen(false);
-    setIsOSOpen(true);
-    // Reset scroll of body
-    window.scrollTo(0, 0);
+  const handleAuthSuccess = async () => {
+    const supabase = createClient();
+    const { data } = await supabase.auth.getSession();
+
+    if (data.session) {
+      openLandellOS();
+    }
   };
 
   const handleAuthClose = () => {

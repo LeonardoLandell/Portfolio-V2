@@ -1,39 +1,5 @@
-import { useState, type FormEvent } from "react";
-import {
-  Mail,
-  User,
-  GitBranchIcon,
-  Send,
-  CheckCircle2,
-  RefreshCw,
-  MessageCircle,
-} from "lucide-react";
-
+import { Mail, User, GitBranchIcon, MessageCircle } from "lucide-react";
 export default function Contact() {
-  const [formState, setFormState] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [status, setStatus] = useState<
-    "idle" | "sending" | "success" | "error"
-  >("idle");
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!formState.name || !formState.email || !formState.message) {
-      setStatus("error");
-      return;
-    }
-
-    setStatus("sending");
-    // Simulate API Post request
-    setTimeout(() => {
-      setStatus("success");
-      setFormState({ name: "", email: "", message: "" });
-    }, 1500);
-  };
-
   return (
     <section
       id="contact-section"
@@ -58,148 +24,112 @@ export default function Contact() {
             conceitos inovadores de design de interfaces, sinta-se à vontade
             para entrar em contato.
           </p>
-
-          {/* Social Links Panel */}
-          <div className="space-y-4 pt-4">
-            <h4 className="font-mono text-xs text-slate-500 uppercase tracking-widest">
-              Canais Diretos
-            </h4>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <a
-                href="https://linkedin.com/in/leonardolandell"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-slate-950/60 border border-white/5 hover:border-cyan-400/30 hover:bg-slate-950/90 text-slate-300 hover:text-white transition-all text-xs font-mono group"
-              >
-                <User className="text-cyan-400 w-4 h-4 group-hover:scale-110 transition-transform" />
-                <span>LINKEDIN</span>
-              </a>
-
-              <a
-                href="https://github.com/llandell"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-slate-950/60 border border-white/5 hover:border-violet-500/30 hover:bg-slate-950/90 text-slate-300 hover:text-white transition-all text-xs font-mono group"
-              >
-                <GitBranchIcon className="text-violet-400 w-4 h-4 group-hover:scale-110 transition-transform" />
-                <span>GITHUB</span>
-              </a>
-
-              <a
-                href="mailto:leonardolandell2000@gmail.com"
-                className="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-slate-950/60 border border-white/5 hover:border-magenta-500/30 hover:bg-slate-950/90 text-slate-300 hover:text-white transition-all text-xs font-mono group"
-              >
-                <Mail className="text-magenta-400 w-4 h-4 group-hover:scale-110 transition-transform" />
-                <span>E-MAIL</span>
-              </a>
-
-              <a
-                href="https://wa.me/5511999999999"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-slate-950/60 border border-white/5 hover:border-emerald-500/30 hover:bg-slate-950/90 text-slate-300 hover:text-white transition-all text-xs font-mono group"
-              >
-                <MessageCircle className="text-emerald-400 w-4 h-4 group-hover:scale-110 transition-transform" />
-                <span>WHATSAPP</span>
-              </a>
-            </div>
-          </div>
         </div>
 
-        {/* Right column: Interactive Contact Form */}
+        {/* Right column: Direct Contacts */}
         <div className="lg:col-span-7">
           <div className="rounded-3xl border border-white/10 bg-slate-900/30 backdrop-blur-xl p-8 relative overflow-hidden">
-            {/* Corner blur light */}
             <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-cyan-500/5 to-transparent blur-3xl rounded-full" />
 
-            <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="block text-xs font-mono text-slate-400 uppercase tracking-widest">
-                    Seu Nome
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Ex: Clara Silva"
-                    value={formState.name}
-                    onChange={(e) =>
-                      setFormState({ ...formState, name: e.target.value })
-                    }
-                    className="w-full px-4 py-3 bg-slate-950/60 border border-white/5 focus:border-cyan-400/40 rounded-xl text-sm text-white focus:outline-none focus:ring-1 focus:ring-cyan-400/40 transition-all font-light"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="block text-xs font-mono text-slate-400 uppercase tracking-widest">
-                    Seu Email
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="Ex: clara@empresa.com"
-                    value={formState.email}
-                    onChange={(e) =>
-                      setFormState({ ...formState, email: e.target.value })
-                    }
-                    className="w-full px-4 py-3 bg-slate-950/60 border border-white/5 focus:border-cyan-400/40 rounded-xl text-sm text-white focus:outline-none focus:ring-1 focus:ring-cyan-400/40 transition-all font-light"
-                  />
-                </div>
-              </div>
+            <div className="relative z-10 space-y-4">
+              <h3 className="text-2xl md:text-3xl font-display font-bold">
+                Contato Direto
+              </h3>
 
-              <div className="space-y-2">
-                <label className="block text-xs font-mono text-slate-400 uppercase tracking-widest">
-                  Sua Mensagem
-                </label>
-                <textarea
-                  required
-                  rows={4}
-                  placeholder="Olá Leonardo, gostaria de conversar sobre..."
-                  value={formState.message}
-                  onChange={(e) =>
-                    setFormState({ ...formState, message: e.target.value })
-                  }
-                  className="w-full px-4 py-3 bg-slate-950/60 border border-white/5 focus:border-cyan-400/40 rounded-xl text-sm text-white focus:outline-none focus:ring-1 focus:ring-cyan-400/40 transition-all font-light resize-none"
-                />
-              </div>
+              <p className="text-slate-400 text-sm leading-relaxed">
+                Escolha um dos canais abaixo para entrar em contato.
+              </p>
 
-              {/* Status alerts */}
-              {status === "error" && (
-                <div className="text-xs font-mono text-red-400 bg-red-500/5 p-3 rounded-lg border border-red-500/10">
-                  Por favor, preencha todos os campos corretamente para
-                  continuar.
-                </div>
-              )}
+              <div className="space-y-4 pt-6">
+                <a
+                  href="mailto:leonardolandell2000@gmail.com"
+                  className="flex items-center justify-between px-5 py-4 rounded-2xl bg-slate-950/60 border border-white/5 hover:border-cyan-400/30 hover:bg-slate-950/90 transition-all group"
+                >
+                  <div className="flex items-center gap-4">
+                    <Mail className="w-5 h-5 text-cyan-400" />
+                    <div>
+                      <p className="text-xs font-mono uppercase tracking-widest text-slate-500">
+                        Email
+                      </p>
+                      <p className="text-white text-sm">
+                        leonardolandell2000@gmail.com
+                      </p>
+                    </div>
+                  </div>
 
-              {status === "success" && (
-                <div className="flex items-center gap-2.5 text-xs font-mono text-emerald-400 bg-emerald-500/5 p-4 rounded-xl border border-emerald-500/10">
-                  <CheckCircle2 size={16} />
-                  <span>
-                    Mensagem simulada enviada com sucesso! Leonardo responderá
-                    em breve.
+                  <span className="text-slate-500 group-hover:text-cyan-400 transition">
+                    →
                   </span>
-                </div>
-              )}
+                </a>
 
-              {/* Submit triggers */}
-              <button
-                type="submit"
-                disabled={status === "sending" || status === "success"}
-                className="w-full py-4 rounded-xl font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white flex items-center justify-center gap-2 shadow-[0_4px_25px_rgba(6,182,212,0.15)] hover:shadow-[0_4px_30px_rgba(6,182,212,0.35)] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {status === "sending" ? (
-                  <>
-                    <RefreshCw className="w-4 h-4 animate-spin" />
-                    <span>Processando Protocolo...</span>
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4" />
-                    <span>Iniciar Conexão</span>
-                  </>
-                )}
-              </button>
-            </form>
+                <a
+                  href="https://wa.me/5511984171590"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between px-5 py-4 rounded-2xl bg-slate-950/60 border border-white/5 hover:border-emerald-500/30 hover:bg-slate-950/90 transition-all group"
+                >
+                  <div className="flex items-center gap-4">
+                    <MessageCircle className="w-5 h-5 text-emerald-400" />
+                    <div>
+                      <p className="text-xs font-mono uppercase tracking-widest text-slate-500">
+                        WhatsApp
+                      </p>
+                      <p className="text-white text-sm">+55 (11) 98417-1590</p>
+                    </div>
+                  </div>
+
+                  <span className="text-slate-500 group-hover:text-emerald-400 transition">
+                    →
+                  </span>
+                </a>
+
+                <a
+                  href="https://linkedin.com/in/leonardolandell"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between px-5 py-4 rounded-2xl bg-slate-950/60 border border-white/5 hover:border-cyan-400/30 hover:bg-slate-950/90 transition-all group"
+                >
+                  <div className="flex items-center gap-4">
+                    <User className="w-5 h-5 text-cyan-400" />
+                    <div>
+                      <p className="text-xs font-mono uppercase tracking-widest text-slate-500">
+                        LinkedIn
+                      </p>
+                      <p className="text-white text-sm">
+                        linkedin.com/in/leonardolandell
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="text-slate-500 group-hover:text-cyan-400 transition">
+                    →
+                  </span>
+                </a>
+
+                <a
+                  href="https://github.com/LeonardoLandell"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between px-5 py-4 rounded-2xl bg-slate-950/60 border border-white/5 hover:border-violet-500/30 hover:bg-slate-950/90 transition-all group"
+                >
+                  <div className="flex items-center gap-4">
+                    <GitBranchIcon className="w-5 h-5 text-violet-400" />
+                    <div>
+                      <p className="text-xs font-mono uppercase tracking-widest text-slate-500">
+                        GitHub
+                      </p>
+                      <p className="text-white text-sm">
+                        github.com/LeonardoLandell
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="text-slate-500 group-hover:text-violet-400 transition">
+                    →
+                  </span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>

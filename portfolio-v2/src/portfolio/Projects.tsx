@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { useProjects } from "../hooks/useDatabase";
 
 export default function Projects() {
-  const projects = useProjects();
+  const { data: projects = [], isLoading, error, refetch } = useProjects();
   const visibleProjects = useMemo(
     () => projects.filter((project) => project.status === "active"),
     [projects],
@@ -30,6 +30,23 @@ export default function Projects() {
           de interação.
         </p>
       </div>
+
+      {isLoading && (
+        <p className="text-xs font-mono text-slate-500">Carregando projetos...</p>
+      )}
+
+      {error && (
+        <button
+          onClick={() => refetch()}
+          className="text-xs font-mono text-red-300 hover:text-red-200"
+        >
+          Não foi possível carregar projetos. Tentar novamente.
+        </button>
+      )}
+
+      {!isLoading && !error && visibleProjects.length === 0 && (
+        <p className="text-xs font-mono text-slate-500">Nenhum projeto cadastrado.</p>
+      )}
 
       {visibleProjects.length > 0 && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
