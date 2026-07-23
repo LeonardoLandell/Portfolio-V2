@@ -1,134 +1,66 @@
-# Leonardo Landell
+# Landell Studio
 
-Frontend Engineer • Product Engineer • Interactive Systems
+Versão 1.0 do portfólio Landell Studio, construída sobre a Landell Design Language (LDL). A aplicação organiza conteúdo, interface, movimento e experiência 3D como partes de um único sistema tipado e orientado por tokens.
 
-![Portfolio Hero](./public/README/hero.jpeg)
+## Fundamentos
 
----
+- Next.js 16 com App Router, React 19 e TypeScript estrito.
+- CSS Modules e Design Tokens para todas as decisões visuais.
+- Satoshi para display, Inter para interface e JetBrains Mono para conteúdo técnico.
+- React Three Fiber e Drei para o Prism, carregado sob demanda.
+- Componentes acessíveis, responsivos e compatíveis com `prefers-reduced-motion`.
 
-## About
+## Arquitetura
 
-Portfolio developed to showcase projects, engineering decisions and product systems focused on scalable frontend architecture, UX engineering and interactive digital experiences.
+```text
+src/
+├── app/                  # composição, metadata e arquivos especiais do Next.js
+├── components/
+│   ├── brand/            # assinatura visual compartilhada
+│   ├── motion/           # primitivas de movimento LDL
+│   ├── sections/         # padrões editoriais compartilhados
+│   └── ui/               # Core UI tipada
+├── config/               # configuração pública do produto
+├── features/             # navegação, hero, seções e rodapé
+├── hooks/                # comportamento reutilizável
+├── lib/                  # utilitários de infraestrutura
+└── styles/
+    ├── globals/          # reset, base e utilidades globais
+    └── tokens/           # única fonte de verdade visual da LDL
+```
 
-The objective is to demonstrate not only visual interfaces, but also product thinking, technical architecture and operational workflows behind each solution.
+Os componentes não definem cores, espaçamentos, tipografia, raios, sombras, camadas, breakpoints ou parâmetros de movimento diretamente. Essas decisões pertencem aos tokens em `src/styles/tokens`.
 
----
+## Desenvolvimento
 
-## Tech Stack
+Requer Node.js 20.9 ou superior.
 
-![Tech Stack](./public/README/stacks.png)
+```bash
+npm install
+npm run dev
+```
 
-### Frontend
+A aplicação fica disponível em `http://localhost:3000`.
 
-* React
-* Next.js
-* TypeScript
-* JavaScript
-* CSS Modules
-* Framer Motion
+## Configuração
 
-### Product Engineering
+Copie `.env.example` para `.env.local` quando o endereço canônico for diferente do padrão:
 
-* Design Systems
-* UX Engineering
-* Responsive Design
-* Accessibility
-* Internationalization (i18n)
+```bash
+NEXT_PUBLIC_SITE_URL=https://landell.studio
+```
 
-### Data & Infrastructure
+Essa variável alimenta metadata, URL canônica, Open Graph, JSON-LD, `robots.txt` e `sitemap.xml`.
 
-* Supabase
-* PostgreSQL
-* REST APIs
-* Git
-* GitHub
-* Vercel
+## Verificação de produção
 
----
+```bash
+npm run type-check
+npm run lint
+npm run build
+npm audit
+```
 
-# Featured Projects
+O Prism preserva uma representação visual estática antes do carregamento do WebGL e quando movimento reduzido está ativo. A experiência principal permanece legível e navegável sem depender da camada 3D.
 
-## ForecastOS
-
-Operational analytics platform focused on forecasting, metrics and executive decision making.
-
-### Highlights
-
-* Analytics Engine
-* Real-Time Dashboards
-* Executive Insights
-* Enterprise UX
-* Interactive Data Visualization
-
-### Stack
-
-Next.js • TypeScript • Chart.js • Framer Motion • Supabase
-
----
-
-## Mini CRM OS
-
-Modern CRM inspired by enterprise SaaS products, focused on operational intelligence and customer workflows.
-
-![Mini CRM OS](./public/readme/mini-crm-os.png)
-
-### Highlights
-
-* CRM Dashboard
-* Kanban Pipeline
-* Sales Flow
-* Product UX
-* SaaS Architecture
-
-### Stack
-
-Next.js • TypeScript • DND Kit • Framer Motion • Supabase
-
----
-
-## ProjectOS
-
-Workspace focused on productivity, project management and operational systems.
-
-### Highlights
-
-* Project Management
-* Task Workflows
-* Operational Systems
-* Productivity Environment
-* Product Engineering
-
-### Stack
-
-React • Next.js • TypeScript • Zustand • Material UI
-
----
-
-## Engineering Principles
-
-* Scalability First
-* Product-Oriented Architecture
-* Performance Focused
-* Maintainable Systems
-* User-Centered Experiences
-* Interactive Interfaces
-
----
-
-## Contact
-
-### LinkedIn
-
-[www.linkedin.com/in/leonardo-landell](http://www.linkedin.com/in/leonardo-landell)
-
-### GitHub
-
-github.com/LeonardoLandell
-
-### Email
-
-[leonardolandell666@gmail.com](mailto:leonardolandell666@gmail.com)
-
----
-
-Built with Next.js, TypeScript and Product Engineering principles.
+A Satoshi é distribuída pelo Fontshare sob os termos incluídos em `src/app/fonts/FFL.txt`.

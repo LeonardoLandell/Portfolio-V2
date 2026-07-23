@@ -1,0 +1,41 @@
+:root {
+  /* Tokens de referência. O comportamento responsivo é centralizado abaixo. */
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --layout-gutter: clamp(var(--space-7), 5vw, var(--space-11));
+    --layout-header-height: 5rem;
+    --layout-prism-size: clamp(24rem, 48vw, 42rem);
+    --grid-template-auto: repeat(
+      auto-fit,
+      minmax(min(100%, 22rem), minmax(0, 1fr))
+    );
+    --section-intro-template: minmax(0, 4fr) minmax(0, 7fr);
+    --section-content-template: repeat(2, minmax(0, 1fr));
+    --contact-template: minmax(0, 5fr) minmax(0, 7fr);
+    --about-template: minmax(0, 5fr) minmax(0, 7fr);
+    --footer-template: minmax(0, 1fr) auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --hero-grid-template: minmax(0, 7fr) minmax(20rem, 5fr);
+    --hero-content-align: center;
+    --hero-copy-width: min(100%, var(--layout-hero-content-width));
+    --hero-prism-position: relative;
+    --hero-prism-inset-block-start: auto;
+    --hero-prism-inset-inline-end: auto;
+    --hero-prism-translate-x: 0;
+    --hero-prism-opacity: var(--opacity-visible);
+    --section-content-template: repeat(3, minmax(0, 1fr));
+    --navigation-desktop-display: flex;
+    --navigation-mobile-display: none;
+    --navigation-mobile-menu-display: none;
+  }
+}

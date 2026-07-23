@@ -1,0 +1,29 @@
+:root {
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+  --space-9: 3rem;
+  --space-10: 4rem;
+  --space-11: 5rem;
+  --space-12: 6rem;
+  --space-13: 8rem;
+  --space-14: 10rem;
+  --space-15: 12rem;
+
+  /* Scale alinhada ao Volume II §4 */
+  --space-16: 16rem;
+  --space-24: 24rem;
+  --space-32: 32rem;
+
+  --space-fluid-xs: clamp(var(--space-2), 1vw, var(--space-3));
+  --space-fluid-sm: clamp(var(--space-3), 1.5vw, var(--space-5));
+  --space-fluid-md: clamp(var(--space-5), 2.4vw, var(--space-8));
+  --space-fluid-lg: clamp(var(--space-8), 5vw, var(--space-12));
+  --space-fluid-xl: clamp(var(--space-12), 10vw, var(--space-15));
+}

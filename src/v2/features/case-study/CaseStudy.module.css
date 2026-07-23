@@ -1,0 +1,137 @@
+.case {
+  --bg: #f4f3ef;
+  --fg: #151514;
+  --muted: #6d6c66;
+  --line: rgb(21 21 20/0.16);
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+}
+.header {
+  min-height: 82svh;
+  padding: 8rem clamp(1.25rem, 6vw, 7.5rem) 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.back {
+  width: max-content;
+  color: inherit;
+  font-size: 0.68rem;
+  text-decoration: none;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-code);
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+.header h1 {
+  max-width: 12ch;
+  margin: 3rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 10vw, 11rem);
+  font-weight: 500;
+  line-height: 0.84;
+  letter-spacing: -0.075em;
+}
+.summary {
+  max-width: 38rem;
+  margin-left: auto;
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  line-height: 1.65;
+}
+.block {
+  min-height: 70svh;
+  padding: clamp(6rem, 12vh, 10rem) clamp(1.25rem, 6vw, 7.5rem);
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 4rem;
+  border-bottom: 1px solid var(--line);
+}
+.block small {
+  font-family: var(--font-code);
+  font-size: 0.6rem;
+  color: var(--muted);
+}
+.content h2 {
+  max-width: 14ch;
+  margin: 0 0 4rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 6vw, 6rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+.content p {
+  max-width: 42rem;
+  margin: 0 0 1.5rem;
+  line-height: 1.75;
+}
+.next {
+  min-height: 60svh;
+  padding: 6rem clamp(1.25rem, 6vw, 7.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--fg);
+  color: var(--bg);
+}
+.next a {
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 8rem);
+  text-decoration: none;
+  letter-spacing: -0.06em;
+}
+@media (max-width: 48rem) {
+  .header {
+    padding: 7rem 1rem 3rem;
+  }
+  .block {
+    display: block;
+    padding: 5rem 1rem;
+  }
+  .content {
+    margin-top: 5rem;
+  }
+  .meta {
+    display: block;
+  }
+  .meta span {
+    display: block;
+    margin-top: 0.4rem;
+  }
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 4rem;
+}
+.gallery figure {
+  position: relative;
+  min-height: 22rem;
+  overflow: hidden;
+  background: var(--line);
+}
+.gallery img,
+.gallery video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery video {
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 48rem) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .gallery figure {
+    min-height: 16rem;
+  }
+}

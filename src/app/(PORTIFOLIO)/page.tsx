@@ -1,7 +1,2 @@
-"use client";
-
-import { Hero } from "@/features/hero";
-
-export default function HomePage() {
-  return <Hero />;
-}
+import { PortfolioHome } from "@/v2/features/home/PortfolioHome";
+export default function HomePage() { return <PortfolioHome />; }

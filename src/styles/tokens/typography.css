@@ -1,0 +1,39 @@
+:root {
+  --text-size-adjust: 100%;
+  --font-display: var(--font-satoshi), "Satoshi", sans-serif;
+  --font-interface: var(--font-inter), "Inter", sans-serif;
+  --font-code: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+
+  --font-size-display-xl: clamp(3.75rem, 10vw, 9.5rem);
+  --font-size-display-lg: clamp(3rem, 7vw, 7rem);
+  --font-size-display-md: clamp(2.5rem, 5vw, 5rem);
+  --font-size-heading-lg: clamp(2rem, 3.6vw, 3.75rem);
+  --font-size-heading-md: clamp(1.5rem, 2.4vw, 2.25rem);
+  --font-size-heading-sm: clamp(1.125rem, 1.6vw, 1.5rem);
+  --font-size-body-lg: clamp(1.0625rem, 1.4vw, 1.25rem);
+  --font-size-body-md: 1rem;
+  --font-size-body-sm: 0.875rem;
+  --font-size-label: 0.75rem;
+  --font-size-code: 0.8125rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-display: 0.92;
+  --line-height-heading: 1.08;
+  --line-height-body: 1.7;
+  --line-height-compact: 1.4;
+  --line-height-none: 1;
+
+  --letter-spacing-display: -0.055em;
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body: -0.01em;
+  --letter-spacing-label: 0.14em;
+  --letter-spacing-code: 0.02em;
+
+  --measure-compact: 30ch;
+  --measure-body: 62ch;
+  --measure-wide: 74ch;
+}

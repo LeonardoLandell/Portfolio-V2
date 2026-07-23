@@ -1,0 +1,33 @@
+:root {
+  --shadow-none: none;
+  --shadow-sm:
+    0 0.0625rem 0.125rem color-mix(
+      in srgb,
+      var(--color-background) 52%,
+      var(--color-transparent)
+    );
+  --shadow-md:
+    0 1rem 3rem color-mix(
+      in srgb,
+      var(--color-background) 58%,
+      var(--color-transparent)
+    );
+  --shadow-lg:
+    0 2rem 6rem color-mix(
+      in srgb,
+      var(--color-background) 72%,
+      var(--color-transparent)
+    );
+  --shadow-brand:
+    0 1.5rem 5rem color-mix(
+      in srgb,
+      var(--color-brand-dark) 22%,
+      var(--color-transparent)
+    );
+  --shadow-focus:
+    0 0 0 0.1875rem color-mix(
+      in srgb,
+      var(--color-focus) 34%,
+      var(--color-transparent)
+    );
+}

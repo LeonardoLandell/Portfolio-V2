@@ -1,0 +1,10 @@
+:root {
+  --z-base: 0;
+  --z-content: 10;
+  --z-raised: 20;
+  --z-sticky: 40;
+  --z-navigation: 60;
+  --z-overlay: 80;
+  --z-modal: 100;
+  --z-skip-link: 120;
+}

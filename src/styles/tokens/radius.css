@@ -1,0 +1,11 @@
+e:root {
+  --radius-none: 0;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.625rem; /* ~10px — Volume II §4 */
+  --radius-md: 1.125rem; /* ~18px — Volume II §4 */
+  --radius-lg: 1.75rem; /* ~28px — Volume II §4 */
+  --radius-xl: 2.5rem; /* ~40px — Volume II §4 */
+  --radius-pill: 999rem;
+  --radius-surface: var(--radius-lg);
+  --radius-control: var(--radius-pill);
+}

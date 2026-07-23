@@ -1,0 +1,35 @@
+.layout {
+  display: grid;
+  grid-template-columns: var(--contact-template);
+  align-items: stretch;
+  gap: var(--grid-gap);
+}
+
+.context {
+  align-self: center;
+}
+
+.channel {
+  min-height: var(--layout-contact-card-min-height);
+}
+
+.channel h3 {
+  overflow-wrap: anywhere;
+}
+
+.mailIcon {
+  display: grid;
+  width: var(--layout-control-height-large);
+  aspect-ratio: var(--layout-aspect-square);
+  place-items: center;
+  border: var(--border-width-thin) solid var(--color-accent-soft);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-accent);
+  color: var(--color-accent);
+}
+
+.mailIcon svg,
+.actionIcon {
+  width: var(--layout-icon-size);
+  height: var(--layout-icon-size);
+}

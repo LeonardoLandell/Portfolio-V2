@@ -1,0 +1,25 @@
+.layout {
+  display: grid;
+  grid-template-columns: var(--about-template);
+  align-items: stretch;
+  gap: var(--grid-gap);
+}
+
+.story {
+  min-height: var(--layout-about-card-min-height);
+  height: var(--layout-full-height);
+}
+
+.principles {
+  display: flex;
+  flex-direction: column;
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+}
+
+.principle {
+  display: grid;
+  grid-template-columns: var(--grid-template-indexed);
+  gap: var(--space-fluid-md);
+  padding-block: var(--space-fluid-md);
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+}

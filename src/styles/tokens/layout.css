@@ -1,0 +1,81 @@
+:root {
+  --layout-max-width: 90rem;
+  --layout-wide-width: 104rem;
+  --layout-reading-width: 44rem;
+  --layout-full-width: 100%;
+  --layout-full-height: 100%;
+  --layout-document-min-width: 20rem;
+  --layout-viewport-min-height: 100svh;
+  --layout-viewport-height: 100svh;
+  --layout-aspect-square: 1;
+  --layout-gutter: clamp(var(--space-5), 5vw, var(--space-10));
+  --layout-header-height: 4.5rem;
+  --layout-section-space: var(--space-fluid-xl);
+  --layout-section-space-compact: var(--space-fluid-lg);
+  --layout-hero-min-height: 48rem;
+  --layout-hero-content-width: 48rem;
+  --layout-prism-size: clamp(18rem, 72vw, 34rem);
+  --layout-control-height: 2.75rem;
+  --layout-control-height-large: 3.25rem;
+  --layout-touch-target: 2.75rem;
+  --layout-icon-size: 1.125rem;
+  --layout-brand-mark-size: 2rem;
+  --layout-mobile-menu-width: 34rem;
+  --layout-navigation-blur: 1rem;
+  --navigation-scroll-threshold: 12;
+  --navigation-spy-root-margin: -28% 0px -58% 0px;
+  --navigation-spy-threshold-start: 0.08;
+  --navigation-spy-threshold-middle: 0.32;
+  --navigation-spy-threshold-end: 0.64;
+  --layout-project-card-min-height: 25rem;
+  --layout-lab-card-min-height: 18rem;
+  --layout-contact-card-min-height: 24rem;
+  --layout-about-card-min-height: 24rem;
+
+  --border-width-thin: 0.0625rem;
+  --border-width-strong: 0.125rem;
+  --border-width-none: 0;
+
+  --grid-gap: var(--space-fluid-md);
+  --grid-template-one: minmax(0, 1fr);
+  --grid-template-two: repeat(2, minmax(0, 1fr));
+  --grid-template-three: repeat(3, minmax(0, 1fr));
+  --grid-template-twelve: repeat(12, minmax(0, 1fr));
+  --grid-template-indexed: auto minmax(0, 1fr);
+  --grid-template-auto: repeat(
+    auto-fit,
+    minmax(min(100%, 18rem), minmax(0, 1fr))
+  );
+
+  --hero-grid-template: minmax(0, 1fr);
+  --hero-content-align: end;
+  --hero-copy-width: 100%;
+  --hero-prism-position: absolute;
+  --hero-prism-inset-block-start: 9%;
+  --hero-prism-inset-inline-end: 50%;
+  --hero-prism-translate-x: 50%;
+  --hero-prism-opacity: 0.72;
+  --hero-glow-primary-inset-block-start: -18%;
+  --hero-glow-primary-inset-inline-end: -12%;
+  --hero-glow-primary-size: min(64rem, 78vw);
+  --hero-glow-accent-inset-block-end: -28%;
+  --hero-glow-accent-inset-inline-start: 12%;
+  --hero-glow-accent-size: min(38rem, 62vw);
+  --hero-grid-axis-position: 50%;
+  --hero-grid-direction: 90deg;
+  --hero-grid-mask-stop: 76%;
+  --hero-marquee-mask-start: 12%;
+  --hero-marquee-mask-end: 88%;
+  --prism-fallback-face-width: 48%;
+  --prism-fallback-face-height: 64%;
+  --prism-fallback-clip-path: 50% 0, 100% 76%, 50% 100%, 0 76%;
+  --prism-fallback-gradient-angle: 145deg;
+  --section-intro-template: minmax(0, 1fr);
+  --section-content-template: minmax(0, 1fr);
+  --contact-template: minmax(0, 1fr);
+  --about-template: minmax(0, 1fr);
+  --footer-template: minmax(0, 1fr);
+  --navigation-desktop-display: none;
+  --navigation-mobile-display: inline-flex;
+  --navigation-mobile-menu-display: flex;
+}

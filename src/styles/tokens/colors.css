@@ -1,0 +1,99 @@
+:root {
+  color-scheme: dark;
+
+  /* ═══════════════════════════════════════════════
+     NEUTROS (Volume II §3.1)
+     ═══════════════════════════════════════════════ */
+  --color-ink-950: #070914;
+  --color-ink-900: #0d1020;
+  --color-ink-800: #151a30;
+
+  --color-mist-100: #f7f8fc;
+  --color-mist-300: #c6cad8;
+  --color-mist-500: #8f96aa;
+
+  /* ═══════════════════════════════════════════════
+     ATMOSFÉRICAS — progressão sunset (Volume I §8)
+     Usadas exclusivamente no background contínuo.
+     ═══════════════════════════════════════════════ */
+  --color-atmos-deep-navy: #070b1a;
+  --color-atmos-midnight-blue: #0f1a3a;
+  --color-atmos-indigo: #1a1f5e;
+  --color-atmos-royal-purple: #2d1b69;
+  --color-atmos-violet: #4a1a6b;
+  --color-atmos-magenta: #7a2066;
+  --color-atmos-hot-pink: #b0325c;
+  --color-atmos-coral: #d95a4a;
+  --color-atmos-sunset-orange: #f08c3a;
+  --color-atmos-peach: #faba6a;
+  --color-atmos-warm-yellow: #fce38a;
+
+  /* ═══════════════════════════════════════════════
+     SUPERFÍCIES GLASS (Volume II §7)
+     ═══════════════════════════════════════════════ */
+  --surface-glass-soft: rgba(7, 9, 20, 0.34);
+  --surface-glass-medium: rgba(7, 9, 20, 0.52);
+  --surface-glass-strong: rgba(6, 7, 18, 0.72);
+
+  --border-glass: rgba(255, 255, 255, 0.12);
+  --border-glass-hover: rgba(255, 255, 255, 0.24);
+
+  --blur-soft: 12px;
+  --blur-medium: 24px;
+  --blur-strong: 44px;
+
+  /* ═══════════════════════════════════════════════
+     SEMÂNTICAS (Volume II §3.3)
+     ═══════════════════════════════════════════════ */
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #60a5fa;
+  --color-focus: #fbbf24;
+  --color-selection: rgba(250, 186, 106, 0.25);
+
+  /* ═══════════════════════════════════════════════
+     SURFACES — tokens de alto nível (compat retroativa)
+     ═══════════════════════════════════════════════ */
+  --color-canvas: var(--color-ink-950);
+  --color-background: var(--color-ink-950);
+  --color-surface: var(--color-ink-900);
+  --color-surface-raised: var(--color-ink-800);
+  --color-text-primary: var(--color-mist-100);
+  --color-text-secondary: var(--color-mist-300);
+  --color-text-muted: var(--color-mist-500);
+
+  --color-border: var(--border-glass);
+  --color-border-hover: var(--border-glass-hover);
+  --color-overlay: rgba(7, 9, 20, 0.84);
+  --color-transparent: transparent;
+
+  /* ═══════════════════════════════════════════════
+     LEGADO — compat com features/components existentes
+     A ser migrado progressivamente para os tokens novos.
+     ═══════════════════════════════════════════════ */
+  --color-brand: var(--color-atmos-hot-pink);
+  --color-brand-light: var(--color-atmos-sunset-orange);
+  --color-brand-dark: var(--color-atmos-royal-purple);
+  --color-accent: var(--color-atmos-coral);
+  --color-brand-soft: rgba(176, 50, 92, 0.18);
+  --color-brand-subtle: rgba(176, 50, 92, 0.08);
+  --color-accent-soft: rgba(217, 90, 74, 0.16);
+  --color-surface-brand: color-mix(
+    in srgb,
+    var(--color-brand) 9%,
+    var(--color-surface)
+  );
+  --color-surface-accent: color-mix(
+    in srgb,
+    var(--color-accent) 7%,
+    var(--color-surface)
+  );
+  --color-on-brand: var(--color-ink-950);
+
+  --border-width-thin: 1px;
+
+  --color-prism-primary: var(--color-atmos-sunset-orange);
+  --color-prism-secondary: var(--color-atmos-coral);
+  --color-prism-shadow: var(--color-atmos-royal-purple);
+}

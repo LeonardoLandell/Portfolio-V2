@@ -1,0 +1,3 @@
+.card {
+  min-height: var(--layout-lab-card-min-height);
+}

@@ -123,13 +123,10 @@ export default function ProjectManagerDrawer({
       alert("Por favor, selecione apenas arquivos de imagem.");
       return;
     }
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      if (e.target?.result && typeof e.target.result === "string") {
-        setCoverImage(e.target.result);
-      }
-    };
-    reader.readAsDataURL(file);
+    setCoverImage((current) => {
+      if (current?.startsWith("blob:")) URL.revokeObjectURL(current);
+      return URL.createObjectURL(file);
+    });
   };
 
   const handleDrop = (e: React.DragEvent) => {
@@ -548,8 +545,7 @@ export default function ProjectManagerDrawer({
                               Arraste uma imagem ou clique para selecionar
                             </p>
                             <p className="font-mono text-[9px] text-[#111111]/40 mt-1">
-                              PNG, JPG, WEBP de alta qualidade (Será codificada
-                              localmente em Base64)
+                              PNG, JPG ou WEBP para preview local temporário
                             </p>
                           </div>
                         </div>

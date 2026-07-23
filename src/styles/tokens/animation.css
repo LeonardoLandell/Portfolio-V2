@@ -1,0 +1,114 @@
+P:root {
+  /* ═══════════════════════════════════════════════
+     DURAÇÕES (Volume III §5 — Motion Tokens)
+     ═══════════════════════════════════════════════ */
+  --duration-instant: 100ms;
+  --duration-fast: 180ms;
+  --duration-normal: 320ms;
+  --duration-slow: 560ms;
+  --duration-deliberate: 900ms;
+  --duration-ambient: 16s;
+
+  /* Motion System — Volume III §5 */
+  --motion-duration-instant: 0.12s;
+  --motion-duration-fast: 0.22s;
+  --motion-duration-base: 0.42s;
+  --motion-duration-slow: 0.72s;
+  --motion-duration-cinematic: 1.2s;
+
+  /* ═══════════════════════════════════════════════
+     EASINGS (Volume III §5)
+     ═══════════════════════════════════════════════ */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-linear: linear;
+
+  --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --motion-ease-linear: cubic-bezier(0, 0, 1, 1);
+
+  /* ═══════════════════════════════════════════════
+     DISTÂNCIAS (Volume III §5)
+     ═══════════════════════════════════════════════ */
+  --motion-distance-xs: 4px;
+  --motion-distance-sm: 10px;
+  --motion-distance-md: 24px;
+  --motion-distance-lg: 48px;
+  --motion-distance-xl: 96px;
+
+  /* ═══════════════════════════════════════════════
+     DISTÂNCIAS LEGADO (compat retroativa)
+     ═══════════════════════════════════════════════ */
+  --motion-distance-sm-legacy: 0.5rem;
+  --motion-distance-none: 0;
+  --motion-distance-md-legacy: 1.5rem;
+  --motion-distance-lg-legacy: 3rem;
+
+  --motion-scale-rest: 1;
+  --motion-scale-enter: 0.975;
+  --motion-scale-hover: 1.015;
+  --motion-scale-press: 0.985;
+  --motion-rotation-menu: 45deg;
+  --motion-prism-fallback-rotation: 4deg;
+  --motion-prism-fallback-scale: 1.04;
+  --motion-marquee-translation: -50%;
+  --motion-center-translation: -50%;
+  --motion-skip-link-translation: -100%;
+  --motion-play-state: running;
+  --motion-progress-start: 0;
+  --motion-progress-end: 1;
+  --motion-reveal-root-margin: 0px 0px -12% 0px;
+  --motion-reveal-threshold: 0.12;
+
+  --opacity-hidden: 0;
+  --opacity-visible: 1;
+  --opacity-disabled: 0.5;
+  --opacity-hero-grid: 0.22;
+  --opacity-hero-glow-primary: 0.34;
+  --opacity-hero-glow-accent: 0.12;
+  --opacity-prism-fallback-edge: 0.46;
+
+  --transition-colors:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+  --transition-transform: transform var(--duration-normal) var(--ease-standard);
+  --transition-surface:
+    transform var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 1ms;
+    --duration-fast: 1ms;
+    --duration-normal: 1ms;
+    --duration-slow: 1ms;
+    --duration-deliberate: 1ms;
+    --duration-ambient: 1ms;
+
+    --motion-duration-instant: 0.001s;
+    --motion-duration-fast: 0.001s;
+    --motion-duration-base: 0.001s;
+    --motion-duration-slow: 0.001s;
+    --motion-duration-cinematic: 0.001s;
+
+    --motion-distance-sm: 0;
+    --motion-distance-md: 0;
+    --motion-distance-lg: 0;
+
+    --motion-distance-sm-legacy: 0;
+    --motion-distance-none: 0;
+    --motion-distance-md-legacy: 0;
+    --motion-distance-lg-legacy: 0;
+
+    --motion-scale-hover: 1;
+    --motion-scale-press: 1;
+    --motion-scale-enter: 1;
+    --motion-play-state: paused;
+  }
+}

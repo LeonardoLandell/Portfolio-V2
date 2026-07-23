@@ -1,0 +1,49 @@
+:root {
+  background: var(--color-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-interface);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--color-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-interface);
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+html[data-menu-open="true"] body {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-selection-background);
+  color: var(--color-selection-text);
+}
+
+:focus-visible {
+  outline: var(--border-width-strong) solid var(--color-focus);
+  outline-offset: var(--space-1);
+}
+
+main {
+  display: block;
+}
+
+section[id] {
+  scroll-margin-block-start: calc(
+    var(--layout-header-height) + var(--space-4)
+  );
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-code);
+}

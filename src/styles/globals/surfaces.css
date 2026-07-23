@@ -1,0 +1,122 @@
+/* ═══════════════════════════════════════════════
+   GLASS SURFACE SYSTEM — Volume II §7
+   ═══════════════════════════════════════════════ */
+
+/*
+  Todos os níveis de vidro usam backdrop-filter com fallback
+  quando a propriedade não é suportada.
+
+  Uso:
+    <div className="surface-glass-soft">...</div>
+    <div className="surface-glass-medium">...</div>
+    <div className="surface-glass-strong">...</div>
+*/
+
+.surface-glass-soft {
+  background: var(--surface-glass-soft);
+  backdrop-filter: blur(var(--blur-soft));
+  -webkit-backdrop-filter: blur(var(--blur-soft));
+  border: 1px solid var(--border-glass);
+}
+
+.surface-glass-medium {
+  background: var(--surface-glass-medium);
+  backdrop-filter: blur(var(--blur-medium));
+  -webkit-backdrop-filter: blur(var(--blur-medium));
+  border: 1px solid var(--border-glass);
+}
+
+.surface-glass-strong {
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(var(--blur-strong));
+  -webkit-backdrop-filter: blur(var(--blur-strong));
+  border: 1px solid var(--border-glass);
+}
+
+/* Fallback sem backdrop-filter */
+@supports not (backdrop-filter: blur(1px)) {
+  .surface-glass-soft {
+    background: rgba(7, 9, 20, 0.78);
+  }
+  .surface-glass-medium {
+    background: rgba(7, 9, 20, 0.86);
+  }
+  .surface-glass-strong {
+    background: rgba(6, 7, 18, 0.94);
+  }
+}
+
+/* Hover state para superfícies interativas */
+.surface-glass-soft:hover,
+.surface-glass-medium:hover,
+.surface-glass-strong:hover {
+  border-color: var(--border-glass-hover);
+}
+
+/* Glass com brilho de borda (Volume III §8 — reflexos) */
+.surface-glass-edge {
+  position: relative;
+}
+
+.surface-glass-edge::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 40%,
+    transparent 60%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+}
+
+/* ═══════════════════════════════════════════════
+   GLASS POR NÍVEL DE SUPERFÍCIE — tokens semânticos
+   ═══════════════════════════════════════════════ */
+
+/* Cards de projeto, navegação, blocos editoriais */
+.surface-card {
+  background: var(--surface-glass-medium);
+  backdrop-filter: blur(var(--blur-medium));
+  -webkit-backdrop-filter: blur(var(--blur-medium));
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  position: relative;
+}
+
+.surface-card::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 40%,
+    transparent 60%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+}
+
+/* Chips, pequenos metadados, controles discretos */
+.surface-chip {
+  background: var(--surface-glass-soft);
+  backdrop-filter: blur(var(--blur-soft));
+  -webkit-backdrop-filter: blur(var(--blur-soft));
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-3);
+}
+
+/* Fundo com alta luminosidade ou texto que exige proteção */
+.surface-overlay {
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(var(--blur-strong));
+  -webkit-backdrop-filter: blur(var(--blur-strong));
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+}

@@ -1,0 +1,59 @@
+.cardLink {
+  display: block;
+  height: var(--layout-full-height);
+  border-radius: var(--radius-surface);
+}
+
+.card {
+  min-height: var(--layout-project-card-min-height);
+  height: var(--layout-full-height);
+  overflow: hidden;
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+
+.technologies li {
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-subtle);
+  font-family: var(--font-code);
+  font-size: var(--font-size-code);
+  line-height: var(--line-height-compact);
+}
+
+.action {
+  display: inline-flex;
+  min-height: var(--layout-touch-target);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-block-start: var(--border-width-thin) solid var(--color-border-subtle);
+  padding-block-start: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.action svg {
+  width: var(--layout-icon-size);
+  height: var(--layout-icon-size);
+  transition: var(--transition-transform);
+}
+
+.cardLink:hover .action svg {
+  transform: translate(var(--space-1), calc(var(--space-1) * -1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardLink:hover .action svg {
+    transform: none;
+  }
+}

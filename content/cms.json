@@ -1,0 +1,162 @@
+{
+  "hero": {
+    "firstName": "Leonardo",
+    "lastName": "Landell",
+    "role": "Engenheiro FullStack · Especialista em Front-end",
+    "manifesto": "Acredito que grandes produtos não nascem do acaso. Eles surgem quando estratégia, design e engenharia deixam de competir e passam a trabalhar como um único sistema. É nesse encontro que transformo ideias complexas em experiências digitais elegantes, intuitivas e preparadas para evoluir.",
+    "primaryCtaLabel": "Conhecer projetos",
+    "primaryCtaUrl": "#projetos",
+    "secondaryCtaLabel": "Leonardo Landell",
+    "secondaryCtaUrl": "#sobre",
+    "principles": [
+      {
+        "id": "mentalidade",
+        "title": "Mentalidade",
+        "description": "Transformo problemas complexos em soluções claras",
+        "order": 0
+      },
+      {
+        "id": "compromisso",
+        "title": "Compromisso",
+        "description": "Cada detalhe importa da ideia a entrega.",
+        "order": 1
+      },
+      {
+        "id": "evolucao",
+        "title": "Evolução",
+        "description": "Esforço e dedicação levam a evolução.",
+        "order": 2
+      }
+    ],
+    "marquee": {
+      "lines": [
+        "ENGENHEIRO FULL STACK · ENGENHEIRO DE PRODUTO · PRODUTOS DIGITAIS ·",
+        "ESPECIALISTA EM FRONTEND · SISTEMAS DE DESIGN · EXPERIÊNCIA DO USUÁRIO ·",
+        "REACT · NEXT.JS · TYPESCRIPT · DESEMPENHO · MOVIMENTO · INTERFACES ·"
+      ],
+      "speeds": [
+        62,
+        72,
+        78
+      ],
+      "directions": [
+        "normal",
+        "reverse",
+        "normal"
+      ],
+      "switchDuration": 8,
+      "animation": "alternate"
+    }
+  },
+  "sections": {
+    "aboutTitle": "A mente por trás do código.",
+    "aboutBody": "Sou Leonardo Landell, tenho 26 anos e programo desde 2021. Desde então, venho direcionando minha carreira para o desenvolvimento de produtos digitais, com foco em Front-end, experiência do usuário e arquitetura de interfaces. Acredito que um bom produto nasce do equilíbrio entre design, engenharia e estratégia, e procuro aplicar essa visão em cada projeto que desenvolvo. Este portfólio reúne parte da minha trajetória, dos estudos que moldaram minha evolução e das soluções que refletem minha forma de construir tecnologia.",
+    "contactTitle": "Vamos construir suas ideias ?",
+    "contactEmail": "leonardolandell2000@gmail.com",
+    "availability": "Disponível para projetos",
+    "linkedinUrl": "https://www.linkedin.com/in/leonardo-landell/",
+    "githubUrl": "https://github.com/LeonardoLandell",
+    "whatsappUrl": "https://wa.me/5511984171590"
+  },
+  "projects": [
+    {
+      "id": "ff5df29b-faef-4797-a11e-0b4a59b27cbc",
+      "title": "Maison Noire",
+      "slug": "maison-noire",
+      "shortDescription": "Landing page editorial inspirada em marcas de moda de luxo, desenvolvida para explorar branding, tipografia sofisticada, animações suaves e uma experiência digital premium.",
+      "fullDescription": "Maison Noire é uma landing page conceitual desenvolvida para representar o universo da moda de luxo através de uma experiência digital elegante e minimalista. O projeto combina direção de arte editorial, tipografia expressiva, espaços em branco cuidadosamente planejados e animações sutis para transmitir exclusividade sem recorrer ao excesso visual.\r\n\r\nAlém do conceito estético, o projeto também serviu como laboratório para arquitetura de componentes reutilizáveis, interfaces responsivas, otimização de performance e construção de aplicações modernas utilizando React e Next.js.",
+      "stack": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Responsive Design",
+        "SEO",
+        "Componente Architecture",
+        "Atomic Components."
+      ],
+      "category": "project",
+      "status": "published",
+      "year": "2026",
+      "heroImage": "/uploads/projects/maison-noire/hero-1784816089665-b86c7f68.png",
+      "thumbnail": "/uploads/projects/maison-noire/thumbnail-1784818746469-5935a82e.png",
+      "previewVideo": "/uploads/projects/maison-noire/demo-1784821406449-14eecaa2.webm",
+      "githubUrl": "https://github.com/LeonardoLandell/maison-noire",
+      "demoUrl": "https://maison-noire-woad.vercel.app/",
+      "caseUrl": "",
+      "caseId": "",
+      "order": 0,
+      "featured": true,
+      "technologies": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Framer Motion."
+      ],
+      "tags": [],
+      "objective": "Criar uma landing page premium capaz de traduzir a identidade visual das grandes marcas de moda de luxo em uma experiência digital moderna, mantendo alta performance, acessibilidade e escalabilidade.",
+      "challenges": "Representar sofisticação utilizando poucos elementos visuais. O principal desafio foi transmitir exclusividade através da tipografia, composição, fotografia, espaçamento e movimento, mantendo uma arquitetura limpa, reutilizável e de alto desempenho.",
+      "solution": "Foi desenvolvido um Design System inspirado em editoriais de revistas de moda, utilizando composições assimétricas, grandes áreas de respiro, tipografia refinada, fotografias em destaque e microinterações cuidadosamente aplicadas. Toda a interface foi construída com componentes reutilizáveis, layouts responsivos e foco constante em performance.",
+      "process": "O desenvolvimento da Maison Noire começou pela definição da direção de arte, reunindo referências de grandes marcas de moda, editoriais e campanhas publicitárias de luxo. A partir dessa pesquisa foi construída uma identidade visual baseada em tipografia marcante, espaçamento generoso e uma hierarquia visual capaz de valorizar cada elemento da interface.\r\n\r\nCom a linguagem visual estabelecida, iniciou-se a construção da aplicação utilizando uma arquitetura baseada em componentes reutilizáveis, garantindo organização, escalabilidade e facilidade de manutenção. Durante essa etapa foram implementadas animações suaves e transições discretas para reforçar a sensação de sofisticação sem comprometer a performance.\r\n\r\nNa fase final foram realizados ajustes de responsividade, refinamento dos espaçamentos, otimização de renderização e padronização visual, resultando em uma experiência consistente, elegante e preparada para diferentes dispositivos.",
+      "results": "O resultado é uma experiência editorial elegante que demonstra como simplicidade, direção de arte e atenção aos detalhes podem comunicar sofisticação. O projeto consolidou práticas de arquitetura de componentes, design responsivo, motion design e desenvolvimento de interfaces premium.",
+      "learnings": "Maison Noire reforçou que produtos digitais sofisticados são construídos por meio de decisões de design bem fundamentadas, e não pela quantidade de elementos visuais. O projeto aprofundou conhecimentos em arquitetura de componentes, composição editorial, hierarquia tipográfica, design responsivo, otimização de performance e criação de interfaces premium.",
+      "gallery": [],
+      "createdAt": "2026-07-23T14:15:36.941Z",
+      "updatedAt": "2026-07-23T15:43:34.506Z"
+    },
+    {
+      "id": "4fdce4cd-09a6-4141-8a7f-9946b3dce765",
+      "title": "Projeto uni",
+      "slug": "uni",
+      "shortDescription": "",
+      "fullDescription": "",
+      "stack": [],
+      "category": "project",
+      "status": "published",
+      "year": "2026",
+      "heroImage": "",
+      "thumbnail": "",
+      "previewVideo": "",
+      "githubUrl": "",
+      "demoUrl": "",
+      "caseUrl": "",
+      "caseId": "",
+      "order": 0,
+      "featured": false,
+      "technologies": [],
+      "tags": [],
+      "objective": "",
+      "challenges": "",
+      "solution": "",
+      "process": "",
+      "results": "",
+      "learnings": "",
+      "gallery": [],
+      "createdAt": "2026-07-23T14:45:02.613Z",
+      "updatedAt": "2026-07-23T14:45:02.613Z"
+    }
+  ],
+  "cases": [],
+  "labs": [
+    {
+      "id": "7e72eb91-aded-4e91-a414-bb9b2178ce8d",
+      "title": "Projeto teste",
+      "slug": "lab-teste",
+      "description": "",
+      "category": "experiment",
+      "status": "published",
+      "image": "",
+      "technologies": [],
+      "caseContent": "",
+      "gallery": [],
+      "date": "2026-07-23",
+      "links": [],
+      "order": 0,
+      "createdAt": "2026-07-23T15:14:44.596Z",
+      "updatedAt": "2026-07-23T15:14:44.596Z"
+    }
+  ],
+  "updatedAt": "2026-07-23T15:43:34.507Z"
+}

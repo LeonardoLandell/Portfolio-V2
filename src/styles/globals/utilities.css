@@ -1,0 +1,30 @@
+.srOnly {
+  position: absolute;
+  width: var(--border-width-thin);
+  height: var(--border-width-thin);
+  padding: var(--space-0);
+  overflow: hidden;
+  clip: rect(var(--space-0), var(--space-0), var(--space-0), var(--space-0));
+  white-space: nowrap;
+  border: var(--border-width-none);
+}
+
+.skipLink {
+  position: fixed;
+  inset-block-start: var(--space-4);
+  inset-inline-start: var(--space-4);
+  z-index: var(--z-skip-link);
+  padding: var(--space-3) var(--space-5);
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+  box-shadow: var(--shadow-md);
+  transform: translateY(calc(var(--motion-skip-link-translation) - var(--space-8)));
+  transition: var(--transition-transform);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(var(--motion-distance-none));
+}
