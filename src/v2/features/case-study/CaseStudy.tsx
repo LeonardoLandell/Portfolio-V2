@@ -1,79 +1,159 @@
-import Image from "next/image";
-import Link from "next/link";
-import type { Project } from "../../content/types";
-import { Reveal } from "../../components/Reveal";
-import styles from "./CaseStudy.module.css";
+"use client";
 
-export function CaseStudy({
-  project,
-  nextProject,
-}: {
+import Image from "next/image";
+import { useRef, useState } from "react";
+
+import type { Project } from "../../content/types";
+import { CaseStudyModal } from "../case-study/CaseStudyModal";
+
+import styles from "../home/Home.module.css";
+
+interface ProjectCardProps {
   project: Project;
-  nextProject?: Project;
-}) {
+}
+
+export function ProjectCard({ project }: ProjectCardProps) {
+  const [isCaseOpen, setIsCaseOpen] = useState(false);
+
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const thumbnail = project.media?.thumbnail;
+  const previewVideo = project.media?.previewVideo;
+
+  function playPreview() {
+    const video = videoRef.current;
+
+    if (!video) {
+      return;
+    }
+
+    void video.play().catch(() => {
+      // Mantém a thumbnail quando autoplay não é permitido.
+    });
+  }
+
+  function stopPreview() {
+    const video = videoRef.current;
+
+    if (!video) {
+      return;
+    }
+
+    video.pause();
+    video.currentTime = 0;
+  }
+
+  function openCaseStudy() {
+    stopPreview();
+    setIsCaseOpen(true);
+  }
+
+  function closeCaseStudy() {
+    setIsCaseOpen(false);
+  }
+
   return (
-    <main className={styles.case}>
-      <header className={styles.header}>
-        <Link className={styles.back} href="/#projetos">
-          ← Todos os projetos
-        </Link>
-        <div>
-          <div className={styles.meta}>
-            <span>{project.category}</span>
-            <span>{project.year}</span>
-            <span>{project.technologies.join(" · ")}</span>
-          </div>
-          <h1>{project.title}</h1>
-          <p className={styles.summary}>{project.summary}</p>
+    <>
+      <article
+        className={styles.card}
+        data-reveal
+        data-visible="true"
+        data-has-video={previewVideo ? "true" : undefined}
+        onPointerEnter={playPreview}
+        onPointerLeave={stopPreview}
+      >
+        <div className={styles.media}>
+          {thumbnail ? (
+            <Image
+              src={thumbnail}
+              alt={
+                project.media?.alt ||
+                `${project.title} — imagem de apresentação`
+              }
+              fill
+              sizes="
+                (max-width: 48rem) 100vw,
+                (max-width: 72rem) 50vw,
+                33vw
+              "
+            />
+          ) : (
+            <span className={styles.mediaPlaceholder}>
+              Imagem em preparação
+            </span>
+          )}
+
+          {previewVideo ? (
+            <video
+              ref={videoRef}
+              src={previewVideo}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+            />
+          ) : null}
         </div>
-      </header>
-      {project.caseStudy.map((section, index) => (
-        <section id={section.id} className={styles.block} key={section.id}>
+
+        <div className={styles.cardBody}>
           <small>
-            {String(index + 1).padStart(2, "0")} / {section.eyebrow}
+            {project.category} · {project.year}
           </small>
-          <Reveal className={styles.content}>
-            <h2>{section.title}</h2>
-            {section.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            {section.media?.length ? (
-              <div className={styles.gallery}>
-                {section.media.map((media, itemIndex) => (
-                  <figure
-                    key={`${media.thumbnail ?? media.previewVideo}-${itemIndex}`}
-                  >
-                    {media.thumbnail && (
-                      <Image
-                        src={media.thumbnail}
-                        alt={media.alt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                      />
-                    )}
-                    {media.previewVideo && (
-                      <video
-                        src={media.previewVideo}
-                        controls
-                        preload="metadata"
-                        playsInline
-                      />
-                    )}
-                  </figure>
-                ))}
-              </div>
-            ) : null}
-          </Reveal>
-        </section>
-      ))}
-      <footer className={styles.next}>
-        <small>Próximo projeto</small>
-        <Link
-          href={nextProject ? `/projects/${nextProject.slug}` : "/#projetos"}
-        >
-          {nextProject?.title ?? "Voltar ao índice"} →
-        </Link>
-      </footer>
-    </main>
+
+          <h3>{project.title}</h3>
+
+          <p>{project.summary}</p>
+
+          {project.technologies.length > 0 ? (
+            <ul
+              className={styles.tags}
+              aria-label={`Tecnologias utilizadas em ${project.title}`}
+            >
+              {project.technologies.map((technology) => (
+                <li key={technology}>{technology}</li>
+              ))}
+            </ul>
+          ) : null}
+
+          <div className={styles.actions}>
+            <button
+              type="button"
+              onClick={openCaseStudy}
+              aria-haspopup="dialog"
+              aria-expanded={isCaseOpen}
+              aria-controls="case-study-container"
+              aria-label={`Abrir case de ${project.title}`}
+            >
+              Ver case
+            </button>
+
+            {project.demoUrl ? (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Ver demonstração de ${project.title}`}
+              >
+                Ver demo ↗
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                aria-label={`Demonstração de ${project.title} indisponível`}
+              >
+                Ver demo indisponível
+              </button>
+            )}
+          </div>
+        </div>
+      </article>
+
+      <CaseStudyModal
+        project={isCaseOpen ? project : null}
+        onClose={closeCaseStudy}
+      />
+    </>
   );
 }

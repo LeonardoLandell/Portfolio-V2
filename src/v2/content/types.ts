@@ -5,7 +5,17 @@ export type ProjectMedia = {
 };
 
 export type CaseStudySection = {
-  id: "summary" | "description" | "problem" | "research" | "design" | "architecture" | "development" | "results" | "gallery" | "learnings";
+  id:
+    | "summary"
+    | "description"
+    | "problem"
+    | "research"
+    | "design"
+    | "architecture"
+    | "development"
+    | "results"
+    | "gallery"
+    | "learnings";
   eyebrow: string;
   title: string;
   body: readonly string[];
@@ -29,9 +39,30 @@ export type Project = {
 };
 
 export type LabEntry = {
+
   slug: string;
   title: string;
   type: "experiment" | "prototype" | "study" | "poc" | "tool";
   status: "active" | "paused" | "archived";
+
   summary: string;
+
+  technologies: readonly string[];
+
+  overview?: string;
+  objective?: string;
+  experiment?: string;
+
+  heroImage?: string;
+
+  gallery?: readonly string[];
+
+  roadmap?: readonly string[];
+
+  links?: readonly {
+    label: string;
+    url: string;
+  }[];
+date?: string;
+  image?: string;
 };

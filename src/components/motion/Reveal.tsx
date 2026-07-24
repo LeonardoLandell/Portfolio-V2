@@ -1,72 +1,37 @@
 "use client";
 
-import clsx from "clsx";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ComponentPropsWithoutRef,
-} from "react";
+import type { ReactNode } from "react";
+import { motion } from "motion/react";
 
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { readCssNumberToken, readCssToken } from "@/lib/css-tokens";
-
-import styles from "./Reveal.module.css";
-
-export interface RevealProps extends ComponentPropsWithoutRef<"div"> {
-  variant?: "fade" | "slide" | "scale";
-  once?: boolean;
+interface RevealProps {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
 }
 
-export function Reveal({
-  variant = "slide",
-  once = true,
-  className,
-  ...props
-}: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const revealed = useRef(false);
-  const [isVisible, setIsVisible] = useState(true);
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || reducedMotion) return;
-    const rootMargin = readCssToken("--motion-reveal-root-margin");
-    const threshold = readCssNumberToken("--motion-reveal-threshold");
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          revealed.current = true;
-          setIsVisible(true);
-          if (once) observer.disconnect();
-        } else if (!revealed.current || !once) {
-          setIsVisible(false);
-        }
-      },
-      { rootMargin, threshold },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [once, reducedMotion]);
-
+export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
   return (
-    <div
-      ref={ref}
-      className={clsx(styles.reveal, className)}
-      data-variant={variant}
-      data-visible={isVisible}
-      {...props}
-    />
+    <motion.div
+      className={className}
+      initial={{
+        opacity: 0,
+        y: 32,
+      }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+      }}
+      viewport={{
+        once: true,
+        amount: 0.15,
+      }}
+      transition={{
+        duration: 0.7,
+        delay,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+    >
+      {children}
+    </motion.div>
   );
-}
-
-export function Fade(props: Omit<RevealProps, "variant">) {
-  return <Reveal variant="fade" {...props} />;
-}
-
-export function Scale(props: Omit<RevealProps, "variant">) {
-  return <Reveal variant="scale" {...props} />;
 }

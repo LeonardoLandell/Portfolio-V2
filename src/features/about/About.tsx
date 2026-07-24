@@ -1,4 +1,4 @@
-import { Fade, Reveal } from "@/components/motion";
+import { Reveal } from "@/components/motion";
 import { SectionIntro } from "@/components/sections";
 import {
   Container,
@@ -29,7 +29,7 @@ export function About() {
         </Reveal>
 
         <div className={styles.layout}>
-          <Fade>
+          <Reveal>
             <Surface className={styles.story} tone="brand" padding="large">
               <Stack gap="lg" justify="between">
                 <Text as="span" size="label" tone="brand">
@@ -50,7 +50,7 @@ export function About() {
                 </Stack>
               </Stack>
             </Surface>
-          </Fade>
+          </Reveal>
 
           <div className={styles.principles}>
             {principles.map((principle) => (

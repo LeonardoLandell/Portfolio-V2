@@ -34,7 +34,7 @@ export function Projects() {
 
         <Grid columns="section">
           {projects.map((project) => (
-            <Reveal key={project.title} variant="scale">
+            <Reveal key={project.title}>
               <a
                 className={styles.cardLink}
                 href={project.href}
@@ -47,7 +47,7 @@ export function Projects() {
                   padding="large"
                 >
                   <Stack gap="lg" justify="between">
-                    <Stack direction="horizontal" justify="between" align="center">
+                    <Stack justify="between" align="center">
                       <Text as="span" size="label" tone="muted">
                         {project.index}
                       </Text>

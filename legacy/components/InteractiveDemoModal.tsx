@@ -12,7 +12,7 @@ import {
   Terminal,
   ExternalLink,
 } from "lucide-react";
-import { Project } from "../types";
+import { Project } from "../../_legacy-v2/src/types";
 
 interface InteractiveDemoModalProps {
   project: Project | null;

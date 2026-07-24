@@ -1,8 +1,17 @@
-import { getPublicHero, getPublicLabs, getPublicProjects, getPublicSections } from "@/cms/service";
+import type { ReactNode } from "react";
+
+import {
+  getPublicHero,
+  getPublicLabs,
+  getPublicProjects,
+  getPublicSections,
+} from "@/cms/service";
 import { ProjectCard } from "../projects/ProjectCard";
+import { ProjectRevealGrid } from "../projects/ProjectRevealGrid";
+import { CinematicCanvas } from "./CinematicCanvas";
 import { HomeHeader } from "./HomeHeader";
 import { LabCard } from "./LabCard";
-import { CinematicCanvas } from "./CinematicCanvas";
+import { OpeningCurtain } from "./OpeningCourtain";
 import { SmoothScroll } from "./SmoothScroll";
 import { StudioMotion } from "./StudioMotion";
 import styles from "./Home.module.css";
@@ -43,20 +52,26 @@ export async function PortfolioHome() {
     getPublicSections(),
   ]);
   const aboutParagraphs = editorialParagraphs(sections.aboutBody);
-  const orderedPrinciples = [...hero.principles].sort((a, b) => a.order - b.order);
+  const orderedPrinciples = [...hero.principles].sort(
+    (a, b) => a.order - b.order,
+  );
   return (
     <div className={styles.site} data-site data-scene="hero">
       <StudioMotion />
       <SmoothScroll />
       <CinematicCanvas className={styles.cinematicCanvas} />
       <div className={styles.filmGrain} aria-hidden="true" />
-      <div className={styles.intro} aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </div>
-      <div className={styles.sceneTransition} data-scene-transition aria-hidden="true">
-        <div className={styles.scenePlanes}><i /><i /><i /></div>
+      <OpeningCurtain />
+      <div
+        className={styles.sceneTransition}
+        data-scene-transition
+        aria-hidden="true"
+      >
+        <div className={styles.scenePlanes}>
+          <i />
+          <i />
+          <i />
+        </div>
         <p>
           <small data-scene-index>00 / 04</small>
           <span data-scene-label>Abertura</span>
@@ -73,37 +88,81 @@ export async function PortfolioHome() {
         >
           <div className={styles.heroStage}>
             <div className={styles.heroSky} aria-hidden="true" />
-            <div className={styles.heroHorizon} aria-hidden="true"><i /></div>
 
-            <div className={styles.heroBillboard} aria-label="Engenharia full stack, frontend e produtos digitais">
-              {hero.marquee.lines.map((line, index) => (
-                <div className={styles.marquee} data-reverse={hero.marquee.directions[index] === "reverse"} key={`${line}-${index}`}>
-                  <div style={{ animationDuration: `${hero.marquee.speeds[index] ?? 68}s` }}>{line.repeat(2)}</div>
-                </div>
-              ))}
+            <div className={styles.heroHorizon} aria-hidden="true">
+              <i aria-hidden="true" />
             </div>
 
-            <div className={styles.transitionChapter} aria-hidden="true" />
+            <div className={styles.heroBillboard}>
+              <div className={styles.heroBillboardLines} aria-hidden="true">
+                {hero.marquee.lines.map((line, index) => {
+                  const isReverse = index % 2 === 1;
+                  const speed = hero.marquee.speeds[index] ?? 68;
 
-            <div className={styles.identityChapter} data-identity inert>
-              <div className={styles.identityMonogram} aria-hidden="true">LL</div>
+                  return (
+                    <div
+                      className={styles.marquee}
+                      data-reverse={isReverse ? "true" : undefined}
+                      key={`${line}-${index}`}
+                    >
+                      <div style={{ animationDuration: `${speed}s` }}>
+                        <span>{line}</span>
+                        <span aria-hidden="true">{line}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className={styles.heroBillboardMeta}>
+                <small>{hero.role}</small>
+                <a href="#projetos">
+                  Ver projetos <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+
+            <div className={styles.identityChapter} data-identity>
+              <div className={styles.identityMonogram} aria-hidden="true">
+                LL
+              </div>
+
               <div className={styles.identityCopy}>
-                <small>IDENTIDADE / CAPÍTULO 03</small>
-                <h2>{hero.firstName} <em>{hero.lastName}</em></h2>
+                <small>IDENTIDADE / PRÓLOGO</small>
+                <h2>
+                  {hero.firstName} <em>{hero.lastName}</em>
+                </h2>
                 <p className={styles.identityRole}>{hero.role}</p>
                 <p className={styles.identityManifesto}>{hero.manifesto}</p>
               </div>
-              <ul className={styles.identityPrinciples} aria-label="Princípios">
-                {orderedPrinciples.map((principle) => <li key={principle.id}><small>{principle.title}</small><span>{principle.description}</span></li>)}
-              </ul>
-              <div className={styles.identityActions}>
-                <a className={styles.heroCta} href={hero.primaryCtaUrl} data-magnetic><span>{hero.primaryCtaLabel}</span><i>→</i></a>
-                <a className={`${styles.heroCta} ${styles.heroCtaSecondary}`} href={hero.secondaryCtaUrl} data-magnetic><span>{hero.secondaryCtaLabel}</span><i>↘</i></a>
-              </div>
-            </div>
 
-            <div className={styles.scroll}>
-              <span>Inicie a jornada</span><i />
+              <ul className={styles.identityPrinciples} aria-label="Princípios">
+                {orderedPrinciples.map((principle) => (
+                  <li key={principle.id}>
+                    <small>{principle.title}</small>
+                    <span>{principle.description}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className={styles.identityActions}>
+                <a
+                  className={styles.heroCta}
+                  href={hero.primaryCtaUrl}
+                  data-magnetic
+                >
+                  <span>{hero.primaryCtaLabel}</span>
+                  <i aria-hidden="true">→</i>
+                </a>
+                <a
+                  className={`${styles.heroCta} ${styles.heroCtaSecondary}`}
+                  href={hero.secondaryCtaUrl}
+                  data-magnetic
+                >
+                  <span>{hero.secondaryCtaLabel}</span>
+                  <i aria-hidden="true">↘</i>
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -120,44 +179,23 @@ export async function PortfolioHome() {
             de ponta a ponta.
           </Chapter>
           {publishedProjects.length ? (
-            <div className={styles.projectList}>
+            <ProjectRevealGrid>
               {publishedProjects.map((project) => (
-                <ProjectCard project={project} key={project.slug} />
+                <ProjectCard key={project.slug} project={project} />
               ))}
-            </div>
+            </ProjectRevealGrid>
           ) : (
-            <div
-              className={styles.empty}
-              data-reveal
-            >
-              <p>
-                ÍNDICE DE PROJETOS
-                <br />
-                P/00
-              </p>
-              <div>
-                <h3>
-                  A seleção de projetos
-                  <br />
-                  está sendo preparada.
-                </h3>
-                <p>
-                  Estudos de caso com contexto, decisões de produto, arquitetura e
-                  resultados — apresentados quando estiverem prontos para contar
-                  a história completa.
-                </p>
-              </div>
-              <span className={styles.orbit} data-orbit>
-                <i />
-              </span>
+            <div className={styles.empty}>
+              <h3>Projetos em preparação</h3>
+
+              <p>Novos cases serão publicados em breve.</p>
             </div>
           )}
-          <p className={styles.note}>
+          <p className={styles.note} data-reveal>
             Não é decoração.
-            <br />
-            É evidência de pensamento.
+            <br />É evidência de pensamento.
           </p>
-          <div className={styles.chapterEnd}>
+          <div className={styles.chapterEnd} data-reveal>
             <span>01</span>
             <i />
             <p>PRÓXIMO / LABORATÓRIO</p>
@@ -177,7 +215,9 @@ export async function PortfolioHome() {
           </Chapter>
           {publishedLabs.length ? (
             <div className={styles.labEntries}>
-              {publishedLabs.map((item) => <LabCard item={item} key={item.slug} />)}
+              {publishedLabs.map((item) => (
+                <LabCard item={item} key={item.slug} />
+              ))}
             </div>
           ) : (
             <div className={styles.labGrid}>
@@ -201,7 +241,7 @@ export async function PortfolioHome() {
               </div>
             </div>
           )}
-          <div className={styles.chapterEnd}>
+          <div className={styles.chapterEnd} data-reveal>
             <span>02</span>
             <i />
             <p>PRÓXIMO / POR TRÁS DO CÓDIGO</p>
@@ -214,34 +254,13 @@ export async function PortfolioHome() {
           data-section
           data-scene-title="Por trás dos códigos"
         >
-          <div
-            className={`${styles.chapterOpening} ${styles.behindOpening}`}
-            data-chapter-opening
-            data-reveal
-            aria-label="Capítulo 03 — Por trás do código"
-          >
-            <p>
-              <small>CAPÍTULO</small>
-              <span>03</span>
-            </p>
-            <h2>
-              <span>POR TRÁS</span>
-              <em>do Código</em>
-            </h2>
-            <div>
-              <i />
-              <small>SOBRE / PROCESSO / PRÁTICA</small>
-            </div>
-          </div>
           <Chapter index="03" label={`${sections.aboutTitle} · Sobre`}>
             Amplitude na engenharia.
             <br />
             <em>Profundidade no frontend.</em>
           </Chapter>
           <div className={styles.about}>
-            <p data-reveal>
-              {aboutParagraphs[0] ?? sections.aboutBody}
-            </p>
+            <p data-reveal>{aboutParagraphs[0] ?? sections.aboutBody}</p>
             <div className={styles.editorialText} data-reveal>
               {aboutParagraphs.slice(1).map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -251,7 +270,10 @@ export async function PortfolioHome() {
           <div className={styles.principles}>
             {orderedPrinciples.map((principle, index) => (
               <article data-reveal key={principle.id}>
-                <span>{String(index + 1).padStart(2, "0")} / {principle.title.toUpperCase()}</span>
+                <span>
+                  {String(index + 1).padStart(2, "0")} /{" "}
+                  {principle.title.toUpperCase()}
+                </span>
                 <h3>{principle.title}</h3>
                 <p>{principle.description}</p>
               </article>
@@ -278,7 +300,7 @@ export async function PortfolioHome() {
               </li>
             </ol>
           </div>
-          <div className={styles.chapterEnd}>
+          <div className={styles.chapterEnd} data-reveal>
             <span>03</span>
             <i />
             <p>PRÓXIMO / CONTATO</p>
@@ -291,42 +313,27 @@ export async function PortfolioHome() {
           data-section
           data-scene-title="Capítulo 04 / Contato"
         >
-          <div
-            className={`${styles.chapterOpening} ${styles.finaleOpening}`}
-            data-chapter-opening
-            data-reveal
-            aria-label="Capítulo 04 — Contato e encerramento"
-          >
-            <p>
-              <small>CAPÍTULO FINAL</small>
-              <span>04</span>
-            </p>
-            <h2>
-              <span>TORNE</span>
-              <em>real.</em>
-            </h2>
-            <div>
-              <i />
-              <small>CONTATO / NOVOS PRODUTOS / 2026</small>
-            </div>
-          </div>
           <p className={styles.contactKicker}>
             04 / CONTATO · VAMOS TORNAR REAL
           </p>
-          <h2 data-reveal>
-            {sections.contactTitle}
-          </h2>
+          <h2 data-reveal>{sections.contactTitle}</h2>
           <a
             className={styles.cta}
             href={sections.whatsappUrl || `mailto:${sections.contactEmail}`}
             target={sections.whatsappUrl ? "_blank" : undefined}
             rel={sections.whatsappUrl ? "noopener noreferrer" : undefined}
-            aria-label={sections.whatsappUrl ? "Iniciar uma conversa pelo WhatsApp" : "Iniciar uma conversa por e-mail"}
+            aria-label={
+              sections.whatsappUrl
+                ? "Iniciar uma conversa pelo WhatsApp"
+                : "Iniciar uma conversa por e-mail"
+            }
             data-whatsapp={sections.whatsappUrl ? "true" : undefined}
             data-magnetic
             data-reveal
           >
-            <span className={styles.ctaLabel}>{sections.whatsappUrl && <WhatsAppIcon />}Iniciar uma conversa</span>
+            <span className={styles.ctaLabel}>
+              {sections.whatsappUrl && <WhatsAppIcon />}Iniciar uma conversa
+            </span>
             <i>↗</i>
           </a>
           <a
@@ -339,7 +346,7 @@ export async function PortfolioHome() {
             <span className={styles.ctaLabel}>Baixar currículo</span>
             <i aria-hidden="true">↓</i>
           </a>
-          <footer>
+          <footer className={styles.contactFooter} data-reveal>
             <p>
               {hero.firstName} {hero.lastName}
               <br />
@@ -348,10 +355,36 @@ export async function PortfolioHome() {
               São Paulo, Brasil
             </p>
             <div className={styles.contactLinks}>
-              {sections.linkedinUrl && <a href={sections.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
-              {sections.githubUrl && <a href={sections.githubUrl} target="_blank" rel="noreferrer">GitHub ↗</a>}
+              {sections.linkedinUrl && (
+                <a
+                  href={sections.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn ↗
+                </a>
+              )}
+              {sections.githubUrl && (
+                <a
+                  href={sections.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+              )}
               <a href={`mailto:${sections.contactEmail}`}>E-mail ↗</a>
-              {sections.whatsappUrl && <a className={styles.whatsappLink} href={sections.whatsappUrl} target="_blank" rel="noreferrer"><WhatsAppIcon />WhatsApp ↗</a>}
+              {sections.whatsappUrl && (
+                <a
+                  className={styles.whatsappLink}
+                  href={sections.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsAppIcon />
+                  WhatsApp ↗
+                </a>
+              )}
             </div>
             <p>
               © 2026 Landell Studio
@@ -372,7 +405,7 @@ function Chapter({
 }: {
   index: string;
   label: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <header className={styles.chapterHead}>
@@ -382,11 +415,15 @@ function Chapter({
         <span>{label}</span>
       </p>
       <h2 data-reveal>{children}</h2>
-      <i>↘</i>
+      <i aria-hidden="true">↘</i>
     </header>
   );
 }
 
 function WhatsAppIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.7 9.7 0 0 0-8.3 14.7L2.4 22l5.4-1.3A9.8 9.8 0 1 0 12 2Zm0 2a7.8 7.8 0 0 1 0 15.6 7.6 7.6 0 0 1-3.7-1l-.7-.4-2.3.6.6-2.2-.4-.7A7.8 7.8 0 0 1 12 4Zm-3 3.6c-.2 0-.5.1-.7.4-.3.3-1 1-.9 2.3.1 1.3 1 2.6 1.2 2.8.2.3 1.9 3 4.8 4.1 2.4.9 2.9.7 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.7-.4l-1.9-.9c-.3-.1-.6-.2-.8.2l-.8 1c-.2.3-.5.3-.8.1a6.4 6.4 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.7c-.1-.3 0-.5.1-.7l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.7l-.9-2.1c-.2-.6-.5-.6-.8-.6Z"/></svg>;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2a9.7 9.7 0 0 0-8.3 14.7L2.4 22l5.4-1.3A9.8 9.8 0 1 0 12 2Zm0 2a7.8 7.8 0 0 1 0 15.6 7.6 7.6 0 0 1-3.7-1l-.7-.4-2.3.6.6-2.2-.4-.7A7.8 7.8 0 0 1 12 4Zm-3 3.6c-.2 0-.5.1-.7.4-.3.3-1 1-.9 2.3.1 1.3 1 2.6 1.2 2.8.2.3 1.9 3 4.8 4.1 2.4.9 2.9.7 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.7-.4l-1.9-.9c-.3-.1-.6-.2-.8.2l-.8 1c-.2.3-.5.3-.8.1a6.4 6.4 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.7c-.1-.3 0-.5.1-.7l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.7l-.9-2.1c-.2-.6-.5-.6-.8-.6Z" />
+    </svg>
+  );
 }

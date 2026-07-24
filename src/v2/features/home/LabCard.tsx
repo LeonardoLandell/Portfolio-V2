@@ -1,12 +1,88 @@
 "use client";
+
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
+
 import type { LabEntry } from "../../content/types";
+
+import { LabModal } from "./LabModal";
 import styles from "./Home.module.css";
-type PublicLab = LabEntry & { image?: string; technologies: string[]; caseContent: string; gallery: string[]; date: string; links: { label: string; url: string }[] };
-export function LabCard({ item }: { item: PublicLab }) {
+
+interface LabCardProps {
+  item: LabEntry;
+}
+
+const labels = {
+  experiment: "Experimento",
+  prototype: "Protótipo",
+  study: "Estudo",
+  poc: "Prova de Conceito",
+  tool: "Ferramenta",
+} as const;
+
+export function LabCard({ item }: LabCardProps) {
   const [open, setOpen] = useState(false);
-  useEffect(() => { if (!open) return; const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); }; document.body.style.overflow="hidden"; addEventListener("keydown",close); return()=>{document.body.style.overflow="";removeEventListener("keydown",close)}; }, [open]);
-  const labels = { experiment:"experimento",prototype:"protótipo",study:"estudo",poc:"prova de conceito",tool:"ferramenta" };
-  return <><article data-reveal data-visible="true"><div className={styles.labMedia}>{item.image ? <Image src={item.image} alt={item.title} fill sizes="(max-width: 48rem) calc(100vw - 2rem), (max-width: 72rem) 50vw, (max-width: 100rem) 33vw, 24rem" /> : <span className={styles.mediaPlaceholder}>Imagem em preparação</span>}</div><small>{labels[item.type]} · {item.date}</small><h3>{item.title}</h3><p>{item.summary}</p><span>{item.technologies.join(" · ")}</span><div className={styles.labLinks}><button type="button" onClick={()=>setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>Ver experimento</button></div></article>{open&&<div className={styles.modalBackdrop} role="presentation" onMouseDown={(event)=>{if(event.target===event.currentTarget)setOpen(false)}}><section className={styles.caseModal} data-native-scroll role="dialog" aria-modal="true" aria-labelledby={`lab-${item.slug}`}><button className={styles.modalClose} onClick={()=>setOpen(false)} aria-label="Fechar experimento">×</button><header><small>{labels[item.type]}</small><h2 id={`lab-${item.slug}`}>{item.title}</h2><p>{item.summary}</p><ul className={styles.tags}>{item.technologies.map((tech)=><li key={tech}>{tech}</li>)}</ul></header>{item.caseContent&&<article className={styles.modalSection}><small>Experimento</small><div className={styles.editorialText}>{item.caseContent.split(/\n{2,}/).map((paragraph)=><p key={paragraph}>{paragraph}</p>)}</div></article>}<div className={styles.modalGallery}>{item.gallery.length ? item.gallery.map((src,index)=><figure key={`${src}-${index}`}><Image src={src} alt={`${item.title} — imagem ${index+1}`} fill sizes="(max-width: 48rem) calc(100vw - 2rem), 45vw" /></figure>) : <figure><span className={styles.mediaPlaceholder}>Galeria em preparação</span></figure>}</div><footer>{item.links.map((link)=><a href={link.url} target="_blank" rel="noopener noreferrer" key={link.url}>{link.label} ↗</a>)}</footer></section></div>}</>;
+
+  const technologies = useMemo(
+    () => [...new Set(item.technologies)],
+    [item.technologies],
+  );
+
+  const typeLabel =
+    labels[item.type as keyof typeof labels] ?? "Experimento";
+
+  return (
+    <>
+      <article className={styles.card} data-reveal>
+        <div className={styles.labMedia}>
+          {item.image ? (
+            <Image
+              src={item.image}
+              alt={item.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 33vw"
+            />
+          ) : (
+            <span className={styles.mediaPlaceholder}>
+              Imagem em preparação
+            </span>
+          )}
+        </div>
+
+        <div className={styles.cardMeta}>
+          <small>
+            {typeLabel} • {item.date}
+          </small>
+        </div>
+
+        <h3>{item.title}</h3>
+
+        <p className={styles.summary}>{item.summary}</p>
+
+        {technologies.length > 0 && (
+          <ul className={styles.techStack}>
+            {technologies.slice(0, 5).map((tech) => (
+              <li key={`${item.slug}-${tech}`}>{tech}</li>
+            ))}
+          </ul>
+        )}
+
+        <button
+          type="button"
+          className={styles.primaryButton}
+          onClick={() => setOpen(true)}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+        >
+          Explorar experimento
+        </button>
+      </article>
+
+      <LabModal
+        open={open}
+        item={item}
+        onClose={() => setOpen(false)}
+      />
+    </>
+  );
 }

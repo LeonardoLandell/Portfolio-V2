@@ -1,6 +1,6 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 
-import { Reveal, Scale } from "@/components/motion";
+import { Reveal } from "@/components/motion";
 import { SectionIntro } from "@/components/sections";
 import {
   Badge,
@@ -33,7 +33,7 @@ export function Contact() {
         </Reveal>
 
         <div className={styles.layout}>
-          <Reveal variant="fade" className={styles.context}>
+          <Reveal className={styles.context}>
             <Stack gap="md" align="start">
               <Badge tone="accent">Canal direto</Badge>
               <Heading as="h3" size="heading-lg">
@@ -46,7 +46,7 @@ export function Contact() {
             </Stack>
           </Reveal>
 
-          <Scale>
+          <Reveal>
             <Surface className={styles.channel} tone="raised" padding="large">
               <Stack gap="lg" justify="between">
                 <span className={styles.mailIcon} aria-hidden="true">
@@ -66,14 +66,14 @@ export function Contact() {
                 <Button
                   href={`mailto:${siteConfig.email}`}
                   size="large"
-                  variant="primary"
+                 
                 >
                   Escrever uma mensagem
                   <ArrowUpRight className={styles.actionIcon} aria-hidden="true" />
                 </Button>
               </Stack>
             </Surface>
-          </Scale>
+          </Reveal>
         </div>
       </Container>
     </Section>

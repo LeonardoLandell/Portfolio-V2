@@ -20,7 +20,7 @@ export function Lab() {
   return (
     <Section id="laboratorio" tone="surface" aria-labelledby={LAB_TITLE_ID}>
       <Container>
-        <Reveal variant="fade">
+        <Reveal>
           <SectionIntro
             index="02"
             eyebrow="Laboratório"
@@ -35,7 +35,7 @@ export function Lab() {
             <Reveal key={experiment.index}>
               <Surface as="article" className={styles.card} padding="large">
                 <Stack gap="lg" justify="between">
-                  <Stack direction="horizontal" justify="between" align="center">
+                  <Stack justify="between" align="center">
                     <Text as="span" size="label" tone="brand">
                       {experiment.index}
                     </Text>
