@@ -800,3 +800,89 @@
     transform: none;
   }
 }
+
+/* ==========================================================================
+   RESPONSIVE HARDENING
+   ========================================================================== */
+
+.modal,
+.header,
+.hero,
+.section,
+.sectionContent,
+.footer {
+  min-width: 0;
+}
+
+.modal :where(p, span, small, a, li) {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 40rem) {
+  .topbar {
+    gap: 0.75rem;
+  }
+
+  .chapter {
+    max-width: 10rem;
+    font-size: 0.54rem;
+  }
+
+  .title {
+    max-width: 100%;
+    font-size: clamp(2.9rem, 15vw, 4.9rem);
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+  }
+
+  .summary,
+  .paragraphs p {
+    font-size: 0.96rem;
+    line-height: 1.72;
+  }
+
+  .sectionContent h3 {
+    max-width: 100%;
+    font-size: clamp(2.2rem, 11vw, 3.65rem);
+    line-height: 1;
+  }
+
+  .footer strong {
+    max-width: 100%;
+    font-size: clamp(2rem, 10vw, 3.25rem);
+  }
+}
+
+@media (max-width: 30rem) {
+  .header {
+    min-height: auto;
+    padding-bottom: 2.25rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 4rem;
+  }
+
+  .meta {
+    font-size: 0.56rem;
+  }
+
+  .title {
+    margin-block: 2rem 1.5rem;
+    font-size: clamp(2.45rem, 14vw, 3.8rem);
+  }
+
+  .section {
+    padding-block: 3.5rem;
+  }
+
+  .media,
+  .media:nth-child(3n + 1) {
+    min-height: clamp(13rem, 72vw, 20rem);
+  }
+
+  .footer {
+    min-height: auto;
+  }
+}

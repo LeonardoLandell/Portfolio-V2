@@ -4666,3 +4666,381 @@
 .card:hover .labMedia img{
     transform:scale(1.05);
 }
+
+/* ==========================================================================
+   14. RESPONSIVE HARDENING
+   ========================================================================== */
+
+.site {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.site :where(p, li, small, span, a, button) {
+  min-width: 0;
+}
+
+.site :where(p, li, small, span) {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 72rem) {
+  .projectList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chapterHead {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .chapterHead > p {
+    grid-column: 1 / -1;
+  }
+
+  .chapterHead h2 {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+  }
+
+  .available span {
+    max-width: 14rem;
+  }
+}
+
+@media (max-width: 64rem) {
+  .header {
+    grid-template-columns: 1fr auto;
+    gap: 0.65rem 1rem;
+    height: auto;
+    min-height: 5.75rem;
+    padding-block: 0.75rem;
+    background: linear-gradient(180deg, rgb(16 5 31 / 0.78), transparent);
+  }
+
+  .header[data-scrolled] {
+    height: auto;
+    min-height: 5.25rem;
+    background: rgb(16 5 31 / 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+    width: 100%;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-bottom: 0.1rem;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav a {
+    flex: 0 0 auto;
+  }
+
+  .available {
+    max-width: min(16rem, 42vw);
+  }
+
+  .available span {
+    overflow: hidden;
+  }
+
+  .identityCopy {
+    width: min(35rem, calc(100% - (var(--page-gutter) * 2)));
+  }
+
+  .identityPrinciples {
+    width: min(24rem, 36vw);
+  }
+
+  .empty {
+    grid-template-columns: 1fr;
+    padding-bottom: 4rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .site {
+    --page-gutter: clamp(1rem, 5vw, 1.5rem);
+    --section-space: clamp(5.5rem, 18vw, 7rem);
+  }
+
+  .header {
+    min-height: 5.25rem;
+    padding-inline: var(--page-gutter);
+  }
+
+  .brand {
+    gap: 0.6rem;
+  }
+
+  .brand span {
+    font-size: 0.62rem;
+  }
+
+  .available {
+    display: none;
+  }
+
+  .nav {
+    justify-self: stretch;
+    mask-image: linear-gradient(90deg, #000 88%, transparent);
+  }
+
+  .nav a {
+    padding-block: 0.45rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero {
+    min-height: 100dvh;
+  }
+
+  .heroStage {
+    min-height: 100dvh;
+  }
+
+  .identityCopy {
+    top: clamp(6.25rem, 16svh, 8.5rem);
+    right: var(--page-gutter);
+    left: var(--page-gutter);
+    width: auto;
+  }
+
+  .identityCopy h2 {
+    margin-block: 1rem 0.75rem;
+    font-size: clamp(3.05rem, 16vw, 5rem);
+    line-height: 0.84;
+  }
+
+  .identityRole {
+    font-size: 0.56rem;
+    line-height: 1.45;
+  }
+
+  .identityManifesto {
+    display: -webkit-box;
+    max-width: 100%;
+    margin-top: 1.5rem;
+    overflow: hidden;
+    font-size: clamp(0.92rem, 3.8vw, 1.05rem);
+    line-height: 1.58;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+  }
+
+  .identityPrinciples {
+    right: var(--page-gutter);
+    bottom: clamp(9.5rem, 22svh, 12rem);
+    left: var(--page-gutter);
+    top: auto;
+    display: flex;
+    width: auto;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .identityPrinciples::-webkit-scrollbar {
+    display: none;
+  }
+
+  .identityPrinciples li {
+    flex: 0 0 min(15rem, 76vw);
+    padding: 0.85rem;
+    border: 1px solid rgb(255 250 245 / 0.2);
+    background: rgb(16 5 31 / 0.34);
+    scroll-snap-align: start;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .identityPrinciples span {
+    font-size: 0.88rem;
+    line-height: 1.25;
+  }
+
+  .identityActions {
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    flex-direction: column;
+    width: calc(100% - (var(--page-gutter) * 2));
+    gap: 0.6rem;
+  }
+
+  .heroCta {
+    min-height: 3.2rem;
+    padding: 0.9rem 1rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.09em;
+  }
+
+  .chapter {
+    min-height: auto;
+    padding-inline: var(--page-gutter);
+  }
+
+  .chapterHead {
+    display: block;
+    margin-bottom: clamp(3.5rem, 14vw, 5rem);
+  }
+
+  .chapterHead > p {
+    margin-bottom: 2rem;
+  }
+
+  .chapterHead h2 {
+    max-width: 10.5ch;
+    font-size: clamp(2.75rem, 14vw, 4.9rem);
+    line-height: 0.92;
+  }
+
+  .chapterHead > i {
+    display: none;
+  }
+
+  .projectList,
+  .labEntries {
+    grid-template-columns: 1fr;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .cardBody {
+    gap: 1rem;
+    padding: 1.15rem;
+  }
+
+  .cardBody h3 {
+    font-size: clamp(1.7rem, 9vw, 2.6rem);
+  }
+
+  .actions {
+    gap: 0.75rem 1rem;
+    padding-top: 1.25rem;
+  }
+
+  .actions > a,
+  .actions > button {
+    min-height: 2.4rem;
+  }
+
+  .techStack li,
+  .tags li {
+    padding: 0.42rem 0.6rem;
+    font-size: 0.62rem;
+  }
+
+  .empty {
+    gap: 1.5rem;
+    padding-block: 2.5rem 4rem;
+  }
+
+  .chapterEnd {
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    margin-top: clamp(5rem, 18vw, 7rem);
+  }
+
+  .chapterEnd p {
+    grid-column: 1 / -1;
+  }
+
+  .cta {
+    align-items: center;
+  }
+
+  .ctaLabel {
+    min-width: 0;
+    line-height: 1.12;
+  }
+}
+
+@media (max-width: 30rem) {
+  .brand span {
+    display: none;
+  }
+
+  .nav {
+    gap: 0.62rem;
+  }
+
+  .nav a {
+    font-size: 0.52rem;
+  }
+
+  .heroBillboardMeta {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .heroBillboardMeta small {
+    max-width: none;
+  }
+
+  .identityCopy h2 {
+    font-size: clamp(2.65rem, 17vw, 4.25rem);
+  }
+
+  .identityManifesto {
+    -webkit-line-clamp: 4;
+  }
+
+  .identityPrinciples {
+    bottom: clamp(8.75rem, 24svh, 11rem);
+  }
+
+  .heroCta {
+    font-size: 0.54rem;
+  }
+
+  .contact > h2 {
+    max-width: 100%;
+    font-size: clamp(3rem, 15vw, 4.7rem);
+  }
+
+  .cta {
+    min-height: 4.75rem;
+    font-size: clamp(1rem, 5.2vw, 1.35rem);
+  }
+
+  .resumeCta {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-height: 44rem) and (max-width: 56rem) {
+  .header {
+    position: absolute;
+  }
+
+  .identityCopy {
+    top: 4.75rem;
+  }
+
+  .identityManifesto,
+  .identityPrinciples {
+    display: none;
+  }
+
+  .identityActions {
+    right: var(--page-gutter);
+    bottom: 1rem;
+    left: var(--page-gutter);
+    width: auto;
+    transform: translate3d(0, var(--identity-details-y, 24px), 0);
+  }
+
+  .hero[data-hero-phase="identity"] .identityActions {
+    transform: translate3d(0, 0, 0);
+  }
+}
