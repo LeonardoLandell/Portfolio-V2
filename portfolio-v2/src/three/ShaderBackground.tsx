@@ -11,19 +11,19 @@ export default function ShaderBackground() {
     const container = containerRef.current;
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
+    const isMobile = width < 1100;
+    const particleCount = isMobile ? 900 : 1400;
+    const pixelRatio = Math.min(window.devicePixelRatio, isMobile ? 1.2 : 1.5);
 
-    // Create Scene, Camera, Renderer
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 100);
     camera.position.z = 15;
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(pixelRatio);
     container.appendChild(renderer.domElement);
 
-    // Create particles (Atmospheric noise)
-    const particleCount = 1400;
     const geometry = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
@@ -31,14 +31,13 @@ export default function ShaderBackground() {
     const noiseOffsets = new Float32Array(particleCount * 3);
 
     const palette = [
-      new THREE.Color("#00f0ff"), // Electric Cyan
-      new THREE.Color("#7000ff"), // Ultra Violet
-      new THREE.Color("#002cff"), // Royal Blue
-      new THREE.Color("#ff00aa"), // Magenta Neon
+      new THREE.Color("#00f0ff"),
+      new THREE.Color("#7000ff"),
+      new THREE.Color("#002cff"),
+      new THREE.Color("#ff00aa"),
     ];
 
     for (let i = 0; i < particleCount; i++) {
-      // Spread particles in a 3D volume
       const x = (Math.random() - 0.5) * 40;
       const y = (Math.random() - 0.5) * 40;
       const z = (Math.random() - 0.5) * 15 - 5;
@@ -47,14 +46,12 @@ export default function ShaderBackground() {
       positions[i * 3 + 1] = y;
       positions[i * 3 + 2] = z;
 
-      // Assign random color from our atmospheric palette
       const color = palette[Math.floor(Math.random() * palette.length)];
       colors[i * 3] = color.r;
       colors[i * 3 + 1] = color.g;
       colors[i * 3 + 2] = color.b;
 
-      // Speeds and noise
-      initialSpeeds[i] = 0.05 + Math.random() * 0.15;
+      initialSpeeds[i] = 0.04 + Math.random() * 0.14;
       noiseOffsets[i * 3] = Math.random() * 100;
       noiseOffsets[i * 3 + 1] = Math.random() * 100;
       noiseOffsets[i * 3 + 2] = Math.random() * 100;
@@ -63,12 +60,11 @@ export default function ShaderBackground() {
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
-    // Custom shader-like materials using PointsMaterial
     const pMaterial = new THREE.PointsMaterial({
-      size: 0.18,
+      size: isMobile ? 0.14 : 0.18,
       vertexColors: true,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.8,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -76,19 +72,17 @@ export default function ShaderBackground() {
     const particleSystem = new THREE.Points(geometry, pMaterial);
     scene.add(particleSystem);
 
-    // Dynamic Lights to add atmospheric shader glow
     const ambientLight = new THREE.AmbientLight(0x0a0c1a, 2);
     scene.add(ambientLight);
 
-    const blueLight = new THREE.PointLight(0x00f0ff, 15, 30);
+    const blueLight = new THREE.PointLight(0x00f0ff, isMobile ? 9 : 15, 30);
     blueLight.position.set(-10, 5, 5);
     scene.add(blueLight);
 
-    const magentaLight = new THREE.PointLight(0xff00aa, 15, 30);
+    const magentaLight = new THREE.PointLight(0xff00aa, isMobile ? 9 : 15, 30);
     magentaLight.position.set(10, -5, 5);
     scene.add(magentaLight);
 
-    // Track Mouse
     const handleMouseMove = (event: MouseEvent) => {
       const x = (event.clientX / window.innerWidth) * 2 - 1;
       const y = -(event.clientY / window.innerHeight) * 2 + 1;
@@ -98,43 +92,33 @@ export default function ShaderBackground() {
 
     window.addEventListener("mousemove", handleMouseMove);
 
-    // Animation loop
-    let animationFrameId: number;
+    let animationFrameId = 0;
     const clock = new THREE.Clock();
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
-
       const elapsedTime = clock.getElapsedTime();
 
-      // Mouse smoothing (lerp)
       mouseRef.current.x +=
         (mouseRef.current.targetX - mouseRef.current.x) * 0.05;
       mouseRef.current.y +=
         (mouseRef.current.targetY - mouseRef.current.y) * 0.05;
 
-      // Update lights based on smoothed mouse
       blueLight.position.x = mouseRef.current.x;
       blueLight.position.y = mouseRef.current.y;
-
       magentaLight.position.x = -mouseRef.current.x;
       magentaLight.position.y = -mouseRef.current.y;
 
-      // Manipulate particles mathematically
       const positionsArr = geometry.attributes.position.array as Float32Array;
 
       for (let i = 0; i < particleCount; i++) {
         const i3 = i * 3;
-
-        // Base wave movement
         const timeFactor = elapsedTime * initialSpeeds[i];
 
-        // Sine/Cosine waves to simulate fluid currents
         positionsArr[i3] += Math.sin(timeFactor + noiseOffsets[i3]) * 0.005;
         positionsArr[i3 + 1] +=
           Math.cos(timeFactor + noiseOffsets[i3 + 1]) * 0.005;
 
-        // Mouse influence: pull particles slightly toward the mouse depending on depth
         const dx = mouseRef.current.x - positionsArr[i3];
         const dy = mouseRef.current.y - positionsArr[i3 + 1];
         const dist = Math.sqrt(dx * dx + dy * dy);
@@ -145,7 +129,6 @@ export default function ShaderBackground() {
           positionsArr[i3 + 1] += dy * force;
         }
 
-        // Boundary reset
         if (positionsArr[i3] > 25) positionsArr[i3] = -25;
         if (positionsArr[i3] < -25) positionsArr[i3] = 25;
         if (positionsArr[i3 + 1] > 25) positionsArr[i3 + 1] = -25;
@@ -153,8 +136,6 @@ export default function ShaderBackground() {
       }
 
       geometry.attributes.position.needsUpdate = true;
-
-      // Rotate whole particle cluster subtly
       particleSystem.rotation.y = elapsedTime * 0.02;
       particleSystem.rotation.x = elapsedTime * 0.01;
 
@@ -163,7 +144,6 @@ export default function ShaderBackground() {
 
     animate();
 
-    // Resize handling using ResizeObserver
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const w = entry.contentRect.width || container.clientWidth;
@@ -177,10 +157,20 @@ export default function ShaderBackground() {
 
     resizeObserver.observe(container);
 
-    // Clean up
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        cancelAnimationFrame(animationFrameId);
+      } else {
+        animate();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       resizeObserver.disconnect();
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);

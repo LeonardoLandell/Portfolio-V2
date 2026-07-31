@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Plus, Trash2, Edit, Save, X, Archive, Copy, Eye, EyeOff, Star } from "lucide-react";
@@ -429,10 +430,14 @@ export default function ProjectManager({
                   className="border border-dashed border-white/10 bg-slate-900 rounded-xl p-4 text-center"
                 >
                   {thumbnail ? (
-                    <img
+                    <Image
                       src={thumbnail}
                       alt="Preview do projeto"
+                      width={1200}
+                      height={540}
+                      sizes="100vw"
                       className="w-full h-36 object-cover rounded-lg border border-white/5 mb-3"
+                      unoptimized
                     />
                   ) : (
                     <p className="text-xs text-slate-400 font-mono mb-3">

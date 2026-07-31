@@ -12,8 +12,18 @@ export const ProjectService = {
   unpublish: (id: string) => ProjectService.update(id, { status: "draft", publishedAt: null }),
   archive: (id: string) => ProjectService.update(id, { status: "archived" }),
   duplicate: async (project: Project) => {
-    const { id: _id, createdAt: _createdAt, updatedAt: _updatedAt, ...input } = project;
-    return ProjectService.create({ ...input, title: `${project.title} (cópia)`, slug: `${project.slug}-copia`, status: "draft", publishedAt: null });
+    const input = { ...project };
+    delete (input as Partial<Project>).id;
+    delete (input as Partial<Project>).createdAt;
+    delete (input as Partial<Project>).updatedAt;
+
+    return ProjectService.create({
+      ...input,
+      title: `${project.title} (cópia)`,
+      slug: `${project.slug}-copia`,
+      status: "draft",
+      publishedAt: null,
+    });
   },
   setFeatured: (id: string, featured: boolean) => ProjectService.update(id, { featured }),
   setOrder: (id: string, sortOrder: number) => ProjectService.update(id, { sortOrder }),

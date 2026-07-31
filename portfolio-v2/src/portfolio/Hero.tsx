@@ -11,7 +11,7 @@ export default function Hero({ onExplore, onProjects, onEnterOS }: HeroProps) {
   return (
     <section
       id="hero-section"
-      className="relative min-h-screen flex flex-col justify-between items-center px-6 md:px-12 py-10 z-10 text-white overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-between items-center px-4 sm:px-6 md:px-12 py-10 z-10 text-white overflow-hidden"
     >
       {/* Top micro-navigation or status indicator */}
       <div className="w-full max-w-7xl flex justify-between items-center text-xs font-mono tracking-widest text-slate-400">
@@ -49,18 +49,18 @@ export default function Hero({ onExplore, onProjects, onEnterOS }: HeroProps) {
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.4, type: "spring", stiffness: 80 }}
         >
-          <div className="text-[120px] md:text-[160px] font-display font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white via-white/80 to-white/20 select-none cursor-default leading-none relative z-10 filter drop-shadow-[0_0_20px_rgba(255,255,255,0.05)]">
+          <div className="text-[70px] sm:text-[100px] md:text-[120px] lg:text-[160px] font-display font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white via-white/80 to-white/20 select-none cursor-default leading-none relative z-10 filter drop-shadow-[0_0_20px_rgba(255,255,255,0.05)]">
             LL
           </div>
           {/* Neon echo stroke on hover */}
-          <div className="absolute inset-0 text-[120px] md:text-[160px] font-display font-extrabold tracking-tight text-transparent stroke-2 stroke-cyan-400 select-none pointer-events-none opacity-0 group-hover:opacity-40 blur-[4px] transition-all duration-500 scale-105 leading-none translate-y-1">
+          <div className="absolute inset-0 text-[70px] sm:text-[100px] md:text-[120px] lg:text-[160px] font-display font-extrabold tracking-tight text-transparent stroke-2 stroke-cyan-400 select-none pointer-events-none opacity-0 group-hover:opacity-40 blur-[4px] transition-all duration-500 scale-105 leading-none translate-y-1">
             LL
           </div>
         </motion.div>
 
         {/* Headline */}
         <motion.h1
-          className="text-4xl md:text-7xl font-display font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-400 max-w-3xl leading-[1.1] mb-6"
+          className="text-3xl sm:text-4xl md:text-6xl font-display font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-400 max-w-3xl leading-[1.1] mb-6"
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.8 }}
